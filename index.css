@@ -1,0 +1,27 @@
+body{
+    margin: 0;
+    padding: 0;
+    height: 300vh;
+}
+
+.sidebar{
+    /* display: inline-block; */
+    width: 100px;
+    opacity: 0;
+    transition: opacity 0.1s linear;
+    /* margin-top: 100vh; */
+    height: 300vh;
+    color: black;
+    background-color: gray;
+}
+
+.sidebarText {
+    font-size: 40px; /* use px or rem instead of ch */
+    /* display: inline-block; */
+    position: sticky;
+    top: 60%; /* use viewport, not % */
+    transform: rotate(-90deg);
+    transform-origin: center;
+    overflow: visible;
+    white-space: nowrap;
+}
