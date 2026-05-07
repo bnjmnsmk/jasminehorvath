@@ -4,7 +4,7 @@ function UpdateOpacity() {
   const rect = sidebar.getBoundingClientRect();
   const windowHeight = window.innerHeight;
 
-  const visible = windowHeight - (rect.top + 928);
+  const visible =  - rect.top;
 
   const normalizedVisible = Math.min(
     Math.max(visible / rect.height, 0),
@@ -12,7 +12,8 @@ function UpdateOpacity() {
   );
 
   sidebar.style.opacity = normalizedVisible;
-  console.log(rect.top)
+  console.log(`Rect top:${rect.top} , Windowheight:${windowHeight} ,  Visible: ${visible}` )
+
 
 }
 

@@ -1,9 +1,11 @@
 .sidebar{
-    position: relative;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    z-index: 1;
     grid-row: 1 / span 3;
     grid-column: 1;
     width: 30px;
-    opacity: 0;
+    opacity: 1;
     transition: opacity 0.1s linear;    
     height: 300vh;
     color: black;
@@ -12,20 +14,31 @@
 }
 .sidebar:hover{
     width: 50px; 
-    padding-left: 20px; 
+    /* padding-left: 20px;  */
     /* font-size: 3ch; */
 
 }
-.sidebarText {
-    display: flex;
-    font-size: 40px; 
-    position: sticky;
-    top: 50%;
-    transform: translate(-80%, -50%) ;
+.sidebarText{
+    margin: 0;
+    /* font-size: 40px;  */
     writing-mode:sideways-lr;
-    backdrop-filter: blur(30px);
     letter-spacing: 2ch;
     font-family: 'Times New Roman', Times, serif;
-    font-size: 2ch;
-    font-weight:bolder;
+    /* font-size: 2ch; */
+    font-weight: bolder;
+}
+.containerMain{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-row: 2;
+    border: 1px lime solid;
+}
+.containerContact{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-row: 3;
+    border: 1px lime solid;
+
 }
