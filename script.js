@@ -1,10 +1,11 @@
+const containerMain = document.querySelector(".containerMain")
 const sidebar = document.querySelector(".sidebar")
 
 function UpdateOpacity() {
-  const rect = sidebar.getBoundingClientRect();
+  const rect = containerMain.getBoundingClientRect();
   const windowHeight = window.innerHeight;
 
-  const visible =  - rect.top;
+  const visible =  windowHeight - rect.top * 1.7 ;
 
   const normalizedVisible = Math.min(
     Math.max(visible / rect.height, 0),
@@ -12,7 +13,7 @@ function UpdateOpacity() {
   );
 
   sidebar.style.opacity = normalizedVisible;
-  console.log(`Rect top:${rect.top} , Windowheight:${windowHeight} ,  Visible: ${visible}` )
+  console.log(`Rect top:${rect.top} , Windowheight:${windowHeight} ,  Visible: ${visible} , Opacity:${normalizedVisible}` )
 
 
 }
