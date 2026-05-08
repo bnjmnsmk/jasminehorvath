@@ -9,7 +9,7 @@ function UpdateOpacity() {
 
   const normalizedVisible = Math.min(
     Math.max(visible / rect.height, 0),
-    .7
+    .6
   );
 
   sidebar.style.opacity = normalizedVisible;

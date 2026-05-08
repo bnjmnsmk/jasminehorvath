@@ -32,13 +32,13 @@
     align-items: center;
     justify-content: center;
     grid-row: 2;
-    border: 1px lime solid;
+    /* border: 1px lime solid; */
 }
 .containerContact{
     display: flex;
     align-items: center;
     justify-content: center;
     grid-row: 3;
-    border: 1px lime solid;
+    /* border: 1px lime solid; */
 
 }
