@@ -1,0 +1,12 @@
+body{
+    margin: 0;
+    padding: 0;
+    height: 300vh;
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    grid-template-rows: 100vh 100vh 100vh;
+    
+}
+body::-webkit-scrollbar{
+    display: none;
+}
