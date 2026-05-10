@@ -1,7 +1,9 @@
-const containerMain = document.querySelector(".containerMain")
-const sidebar = document.querySelector(".sidebar")
+// const containerMain = document.querySelector(".containerMain")
+// const sidebar = document.querySelector(".sidebar")
 
 function UpdateOpacity() {
+  const containerMain = document.querySelector(".containerMain")
+  const sidebar = document.querySelector(".sidebar")
   const rect = containerMain.getBoundingClientRect();
   const windowHeight = window.innerHeight;
 
@@ -18,7 +20,63 @@ function UpdateOpacity() {
 
 }
 
-window.addEventListener("scroll", UpdateOpacity)
-window.addEventListener("resize", UpdateOpacity)
+function HoverPosition(title){
+  title.style.transform = "rotate(0deg)";
+}
+function BasePosition(title, titleHeight){
+  title.style.transform = `rotate(-90deg) translateX(-${titleHeight / 2}px)` ;
+}
+function BasePosition_SHOWREEL(title, containerHeight, titleHeight){
+  title.style.transform = `rotate(-90deg) translateX(-${(containerHeight - titleHeight) / 2}px)`
+}
+function HoverPosition_SHOWREEL(title, containerHeight, titleHeight){
+  title.style.transform = `translateY(${0}px) rotate(0deg) `;
+}
 
-UpdateOpacity()
+const containers = document.querySelectorAll(".workContainer");
+const title_SHOWREEL = document.querySelector(".title.SHOWREEL");
+
+
+
+
+
+containers.forEach(container => {
+  const title = container.querySelector(".title");
+  
+  const titleHeight = title.offsetWidth;
+  const containerHeight = container.offsetHeight;
+
+  title.style.transform = `rotate(-90deg) translateX(-${titleHeight / 2}px)`
+  title_SHOWREEL.style.transform = `rotate(-90deg) translateX(-${(containerHeight - titleHeight)  / 2}px)`
+  // BasePosition(title, titleHeight)
+  // BasePosition_SHOWREEL(title, containerHeight, titleHeight)
+
+
+  container.addEventListener("mouseenter",() => {
+    if (!container.classList.contains("SHOWREEL")){
+      HoverPosition(title);
+    }
+    else{
+      HoverPosition_SHOWREEL(title, containerHeight, titleHeight);
+      // console.log("SHOWREEL");
+    }
+  });
+
+  container.addEventListener("mouseleave",() => {
+    if (!container.classList.contains("SHOWREEL")){
+    BasePosition(title, titleHeight);
+    }
+    else{
+    BasePosition_SHOWREEL(title, containerHeight, titleHeight);
+    // console.log("SHOWREEL");
+    }
+  });
+});
+
+
+
+
+window.addEventListener("scroll", UpdateOpacity);
+window.addEventListener("resize", UpdateOpacity);
+
+UpdateOpacity();
