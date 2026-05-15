@@ -29,18 +29,17 @@
 .workContainer:hover{
     width: 400px;
 }
-.workContainer.title.SHOWREEL{
+.title.SHOWREEL{
     align-items: center;
-    color: #D1F09F;
+    color: #adff29;
+    
 }
 
 
 .title{
     white-space: nowrap;
     justify-self: center;
-    transition: transform .5s ease ;
-    /* transform-origin: right; */
-    /* writing-mode: sideways-lr; */
     margin: 0;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    
 }
