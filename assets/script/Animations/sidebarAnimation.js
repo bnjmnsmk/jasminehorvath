@@ -4,6 +4,8 @@ export function UpdateOpacity() {
   const rect = containerMain.getBoundingClientRect();
   const windowHeight = window.innerHeight;
 
+  sidebar.style.opacity = 0;
+
   const visible =  windowHeight - rect.top * 1.7 ;
 
   const normalizedVisible = Math.min(
@@ -13,8 +15,8 @@ export function UpdateOpacity() {
 
   sidebar.style.opacity = normalizedVisible;
   console.log(`Rect top:${rect.top} , Windowheight:${windowHeight} ,  Visible: ${visible} , Opacity:${normalizedVisible}` );
+  
 }
 
-UpdateOpacity();
-window.addEventListener("scroll", UpdateOpacity);
-window.addEventListener("resize", UpdateOpacity);
+// UpdateOpacity();
+

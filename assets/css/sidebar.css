@@ -1,12 +1,11 @@
 .sidebar{
     display: grid;
-    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-rows: 100vh 100vh 100vh;
     z-index: 1;
     grid-row: 1 / span 3;
     grid-column: 1;
     width: 30px;
-    opacity: 1;  
-    height: 300vh;
+    opacity: 0.6;  
     color: black;
     background-color: gray;
     transition: opacity 0.1s linear;  
@@ -31,14 +30,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    grid-row: 2;
+    /* grid-row: 2; */
     /* border: 1px lime solid; */
 }
 .containerContact{
     display: flex;
     align-items: center;
     justify-content: center;
-    grid-row: 3;
+    /* grid-row: 2; */
     /* border: 1px lime solid; */
 
 }

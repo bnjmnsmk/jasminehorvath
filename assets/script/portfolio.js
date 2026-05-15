@@ -1,7 +1,4 @@
-// const containerMain = document.querySelector(".containerMain")
-// const sidebar = document.querySelector(".sidebar")
-
-import { UpdateOpacity } from "./sidebar.js";
+import { gridField, sidebar } from "./Components/field.js";
 
 function HoverPosition(title){
   title.style.transform = "translateX(0) rotate(0deg)";
@@ -64,6 +61,13 @@ function AddHoverEvent(container){
 }
 
 
-
 InitializePosition(containers);
 AddHoverEvent(containers);
+
+const contact = new gridField({row: 2, column: 1, classname: "contact", columnSpan:2});
+contact.place();
+
+const sideBar = new sidebar({rowSpan: 3, classname: "sidebar", NumOfRows: 2})
+sideBar.setHeight()
+
+console.log("HEEEYY");

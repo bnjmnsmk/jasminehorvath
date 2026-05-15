@@ -1,11 +1,9 @@
 .contact{
-    grid-row: 2 ;
-    grid-column: 1 / span 2 ;
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
     height: 100vh;
-    background-image: url("contact_bcg_try.png");
+    background-image: url("/assets/pictures/contact_bcg_try.png");
 }
 
 .email{
