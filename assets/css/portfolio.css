@@ -3,7 +3,7 @@ body{
     padding: 0;
     height: 200vh;
     display: grid;
-    grid-template-columns: 70px 1fr;
+    grid-template-columns: 30px 1fr;
     grid-template-rows: 100vh 100vh;
     
 }

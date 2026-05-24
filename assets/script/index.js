@@ -19,6 +19,8 @@ sidebarContact.place();
 const contact = new gridField({row: 3, column: 1, columnSpan: 2, classname: "contact"});
 contact.place();
 
+const contact = new gridField({row: 3, column: 1, columnSpan: 2, classname: "qu"});
 
-const sideBar = new sidebar({rowSpan: 3, classname: "sidebar", NumOfRows: 2})
+
+const sideBar = new sidebar({rowSpan: 3, classname: "sidebar", NumOfRows: 3})
 sideBar.setHeight()

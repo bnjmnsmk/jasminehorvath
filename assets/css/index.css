@@ -10,8 +10,3 @@ body{
 body::-webkit-scrollbar{
     display: none;
 }
-
-.contact{
-    grid-row: 2 ;
-    grid-column: 1 / span 2 ;
-}

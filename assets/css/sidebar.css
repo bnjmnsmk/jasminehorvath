@@ -1,4 +1,5 @@
 .sidebar{
+    position: relative;
     display: grid;
     grid-template-rows: 100vh 100vh 100vh;
     z-index: 1;
@@ -8,36 +9,78 @@
     opacity: 0.6;  
     color: black;
     background-color: gray;
-    transition: opacity 0.1s linear;  
-    transition: width .5s ease, font-size .7s ease, padding-left .7s ease ;
+    transition: opacity 0.5s linear;  
+    transition: width .5s ease, font-size .7s ease, padding-left .7s ease, color 1.5s ease, background-color .5s ease;
 }
-.sidebar:hover{
-    width: 50px; 
-    /* padding-left: 20px;  */
-    /* font-size: 3ch; */
 
-}
 .sidebarText{
     margin: 0;
-    /* font-size: 40px;  */
     writing-mode:sideways-lr;
     letter-spacing: 2ch;
     font-family: 'Times New Roman', Times, serif;
-    /* font-size: 2ch; */
     font-weight: bolder;
 }
 .containerMain{
     display: flex;
     align-items: center;
     justify-content: center;
-    /* grid-row: 2; */
-    /* border: 1px lime solid; */
+
+
+
+    /* border: 1px red solid; */
 }
 .containerContact{
     display: flex;
     align-items: center;
     justify-content: center;
-    /* grid-row: 2; */
-    /* border: 1px lime solid; */
 
+
+
+    /* border: 1px blue solid; */
 }
+
+.sidebar:hover{
+    width: 150px; 
+    color: transparent;
+    transition: width .5s ease, 
+                font-size .7s ease, 
+                padding-left .7s ease, 
+                color 0s ease;
+                /* background-color 2s ease ; */
+    /* opacity: 1 !important; */
+    /* background-color: darkgray; */
+    opacity: 1 !important;
+}
+
+.sidebarHover{
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    /* z-index: 10; */
+    top: 0;
+    position: sticky;
+
+    align-self: start;
+
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 10vh;
+    align-items: center;
+    color: transparent;
+    transition: color 1s ease;
+    width: inherit;
+
+
+
+    /* border: 1px green solid; */
+}
+.sidebar a{
+    color: transparent;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+.sidebar:hover a{
+    color: black;
+    transition: color 2s ease;
+}
+    

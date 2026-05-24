@@ -66,8 +66,12 @@ AddHoverEvent(containers);
 
 const contact = new gridField({row: 2, column: 1, classname: "contact", columnSpan:2});
 contact.place();
-
-const sideBar = new sidebar({rowSpan: 3, classname: "sidebar", NumOfRows: 2})
+const sideBar = new sidebar({rowSpan: 2, classname: "sidebar", NumOfRows: 2})
 sideBar.setHeight()
 
-console.log("HEEEYY");
+const containerMain = new gridField({row: 1, column: 1, classname: "containerMain"});
+containerMain.place()
+
+const containerContact = new gridField({row: 2, column: 1, classname: "containerContact"});
+containerContact.place();
+const sidebarHover = new gridField({row: 1, column: 1, classname: "sidebarHover"});
