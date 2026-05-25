@@ -2,6 +2,7 @@ body{
     margin: 0;
     padding: 0;
     height: 200vh;
+    width: 100vw;
     display: grid;
     grid-template-columns: 30px 1fr;
     grid-template-rows: 100vh 100vh;
@@ -22,14 +23,22 @@ body::-webkit-scrollbar{
     background-image: url(/assets/pictures/bruatlist.png);
     background-size: cover;
     margin: 0;
-    padding: 100px
+    padding: 100px;
     /* border: 3px solid greenyellow; */
+
+    animation: bgAnimation 60s linear;
     
 }
+
+
 .workContainer{
     display: flex;
     flex-wrap: nowrap;
-    background-color: #9A9A97;
+    
+    /* background-color: #9A9A97; */
+    
+
+
     height: 60vh;
     width: 150px;
     opacity: .6;
@@ -38,6 +47,13 @@ body::-webkit-scrollbar{
     padding: 40px 10px 40px 10px;
     align-items: start;
     justify-content: center;
+
+
+
+    box-shadow: 0 6px 6px #00000033,
+                0 0 20px #00000033;
+    
+
 }
 .workContainer:hover{
     width: 400px;
@@ -55,4 +71,14 @@ body::-webkit-scrollbar{
     margin: 0;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     
+}
+
+
+@keyframes bgAnimation{
+    from{
+        background-position: 0% 0%;
+    }
+    to{
+        background-position: 0% -1500%;
+    }
 }
