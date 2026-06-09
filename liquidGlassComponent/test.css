@@ -1,0 +1,131 @@
+body{
+    margin: 0;
+    padding: 0;
+    height: 200vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    grid-template-rows: 100vh 100vh;
+    /* overflow-x: hidden; */
+}
+
+body {
+  /* background: url("https://media.istockphoto.com/id/1430511443/vector/christmas-mistletoe-foliage-and-berries-vector-seamless-pattern.jpg?s=612x612&w=0&k=20&c=oqxlH7ytgd5yjBQroACirJ1gH7Au1tq8gmsdeGd-Crk=") center center;
+  animation: anim 220s linear infinite; */
+}
+
+@keyframes anim {
+  from {
+    background-position: 0% 0%;
+  }
+
+  to {
+    background-position: 0% -1500%;
+  }
+}
+
+.portoflioItems{
+  height: calc(100vh - 200px);
+  grid-row: 1;
+  grid-column: 1 / span 2;
+  display: flex;
+  /* align-self: stretch; */
+  align-content: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 100px;
+  background-image: url(/assets/pictures/bruatlist.png);
+  background-size: cover;
+  margin: 0;
+  border: 3px solid greenyellow;
+  animation: bgAnimation 60s linear;
+
+}
+
+@keyframes bgAnimation{
+    from{
+        background-position: 0% 0%;
+    }
+    to{
+        background-position: 0% -1500%;
+    }
+}
+
+
+dock-card{
+  height: fit-content;
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  height: 600px;
+  border-radius: 2rem;
+  overflow:visible;
+  box-shadow:
+    0 6px 6px #00000033,
+    0 0 20px #0000001a;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.effect {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  backdrop-filter: blur(2px);
+  filter: url(#glass-distortion);
+  overflow: hidden;
+}
+
+.tint {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: #63636380;
+}
+
+.shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  box-shadow:
+    inset 2px 2px 1px 0 #ffffff80,
+    inset -1px -1px 1px 1px #ffffff80;
+}
+
+.text {
+  z-index: 3;
+  font-size: 2rem;
+  color: black;
+}
+
+a {
+  text-decoration: none;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 2rem;
+  padding: 0.6rem;
+}
+
+.dock,
+.dock>div {
+  border-radius: 2rem;
+}
+
+h3 {
+  writing-mode: vertical-rl;
+}
+

@@ -29,9 +29,9 @@ body {
 .wrapper {
   position: relative;
   display: flex;
-  height: 500px;
+  height: 200px;
   border-radius: 2rem;
-  overflow: hidden;
+  overflow:visible;
   box-shadow:
     0 6px 6px #00000033,
     0 0 20px #0000001a;
@@ -42,7 +42,7 @@ body {
   position: absolute;
   z-index: 0;
   inset: 0;
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
   filter: url(#glass-distortion);
   overflow: hidden;
 }
@@ -51,7 +51,7 @@ body {
   z-index: 1;
   position: absolute;
   inset: 0;
-  background: #ffffff80;
+  background: #8a8a8a80;
 }
 
 .shine {
@@ -116,3 +116,5 @@ a {
   transform: scale(0.95);
   transform-origin: center center;
 }
+
+
