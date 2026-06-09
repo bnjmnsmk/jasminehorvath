@@ -3,7 +3,7 @@ class DockCard extends HTMLElement {
     const content = this.innerHTML;
 
     this.innerHTML = `
-      <div class="wrapper">
+      
         <div class="wrapper dock">
           <div class="effect"></div>
           <div class="tint"></div>
@@ -12,7 +12,7 @@ class DockCard extends HTMLElement {
             ${content}
           </div>
         </div>
-      </div>
+      
       
     `;
   }

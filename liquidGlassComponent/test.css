@@ -2,26 +2,10 @@ body{
     margin: 0;
     padding: 0;
     height: 200vh;
-    width: 100%;
     display: grid;
     grid-template-columns: 30px 1fr;
     grid-template-rows: 100vh 100vh;
-    /* overflow-x: hidden; */
-}
-
-body {
-  /* background: url("https://media.istockphoto.com/id/1430511443/vector/christmas-mistletoe-foliage-and-berries-vector-seamless-pattern.jpg?s=612x612&w=0&k=20&c=oqxlH7ytgd5yjBQroACirJ1gH7Au1tq8gmsdeGd-Crk=") center center;
-  animation: anim 220s linear infinite; */
-}
-
-@keyframes anim {
-  from {
-    background-position: 0% 0%;
-  }
-
-  to {
-    background-position: 0% -1500%;
-  }
+    
 }
 
 .portoflioItems{
@@ -54,6 +38,11 @@ body {
 
 dock-card{
   height: fit-content;
+  transition: width .5s ease;
+  width: 150px;
+}
+dock-card:hover{
+  width: 400px;
 }
 
 .wrapper {
@@ -61,12 +50,14 @@ dock-card{
   display: flex;
   height: 600px;
   border-radius: 2rem;
-  overflow:visible;
+  /* overflow:visible; */
   box-shadow:
     0 6px 6px #00000033,
     0 0 20px #0000001a;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+  /* transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2); */
+
 }
+
 
 .effect {
   position: absolute;
@@ -82,6 +73,7 @@ dock-card{
   position: absolute;
   inset: 0;
   background: #63636380;
+  opacity: .2;
 }
 
 .shine {
@@ -126,6 +118,6 @@ a {
 }
 
 h3 {
-  writing-mode: vertical-rl;
+  writing-mode:sideways-lr;
 }
 
