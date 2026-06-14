@@ -4,14 +4,14 @@ class DockCard extends HTMLElement {
 
     this.innerHTML = `
       
-        <div class="wrapper dock">
+        
           <div class="effect"></div>
           <div class="tint"></div>
           <div class="shine"></div>
           <div class="text">
             ${content}
           </div>
-        </div>
+        
       
       
     `;

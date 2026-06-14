@@ -25,3 +25,4 @@ quote.place();
 
 const sideBar = new sidebar({rowSpan: 3, classname: "sidebar", NumOfRows: 3})
 sideBar.setHeight()
+sideBar.place()

@@ -3,7 +3,8 @@
     grid-template-columns: 1fr 2fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
     height: 100vh;
-    background-image: url("/assets/pictures/contact_bcg_try.png");
+    background-image: url("/assets/pictures/contact.jpg");
+    background-size: cover;
 }
 
 .email{

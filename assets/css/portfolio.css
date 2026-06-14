@@ -2,75 +2,50 @@ body{
     margin: 0;
     padding: 0;
     height: 200vh;
-    width: 100vw;
     display: grid;
     grid-template-columns: 30px 1fr;
-    grid-template-rows: 100vh 100vh;
-    
+    grid-template-rows: 100vh 100vh;   
 }
 body::-webkit-scrollbar{
     display: none;
 }
 
-.portfolio{
-    grid-row: 1;
-    grid-column: 1 / span 2;
-    display: flex;
-    align-self: stretch;
-    justify-content: space-between;
-    /* gap: 50px; */
-    padding: 100px;
-    background-image: url(/assets/pictures/bruatlist.png);
-    background-size: cover;
-    margin: 0;
-    padding: 100px;
-    animation: bgAnimation 60s linear;
-    
+h3,h4 {
+  writing-mode:sideways-lr;
+  margin: 0;
+  white-space: nowrap;
+}
+h5 {
+  margin: 0;
+}
+h6 {
+  margin: 0;
+  font-size: 1rem;
+  color: #D1F09F;
+}
+p {
+  font-size: 1rem;
+  text-align: center;
+  margin: 0;
+
+  padding: 0px 10px 0px 10px;
+  width: 350px;
+}
+a:hover{
+  color: rgb(139, 139, 139);
+  transition: all .2s ease;
 }
 
-
-.workContainer{
-    display: flex;
-    flex-wrap: nowrap;
-    
-    /* background-color: #9A9A97; */
-    
-
-
-    height: 60vh;
-    width: 150px;
-    opacity: .6;
-    transition: width .5s ease;
-    border-radius: 40px;
-    padding: 40px 10px 40px 10px;
-    align-items: start;
-    justify-content: center;
-
-
-
-    box-shadow: 0 6px 6px #00000033,
-                0 0 20px #00000033;
-    
-
+.portfolioItems{
+  height: calc(100vh - 200px); /* To make it more centered */
+  display: flex;
+  align-content: center;
+  justify-content: space-around;
+  padding: 100px 150px 100px 150px;
+  background-image: url(/assets/pictures/portfolio.png);
+  background-size: cover;
+  margin: 0;
 }
-.workContainer:hover{
-    width: 400px;
-}
-.title.SHOWREEL{
-    align-items: center;
-    color: #adff29;
-    
-}
-
-
-.title{
-    white-space: nowrap;
-    justify-self: center;
-    margin: 0;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    
-}
-
 
 @keyframes bgAnimation{
     from{
@@ -80,3 +55,188 @@ body::-webkit-scrollbar{
         background-position: 0% -1500%;
     }
 }
+
+
+.portfolioItem{
+  height: fit-content;
+  transition: width .7s ease;
+  width: 150px;
+  position: relative;
+  height: 600px;
+  border-radius: 2rem;
+  box-shadow:
+    0 6px 6px #00000033,
+    0 0 20px #0000001a;
+}
+.portfolioItem:hover{
+  width: 400px;
+}
+.portfolioItem:hover .effect{
+  backdrop-filter: blur(10px);
+  transition: backdrop-filter 0s ease;
+}
+.portfolioItem>div {
+  border-radius: 2rem;
+}
+.portfolioItem .text{
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  /* border: greenyellow 1px solid; */
+  border-radius: 0;
+  height: inherit;
+}
+.portfolioItemInitial{
+  z-index: 1;
+  grid-row: 1;
+  grid-column: 1;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: inherit;
+}
+.portfolioItemTitle{
+  padding-top: 30px;
+}
+.portfolioItemTag{
+  padding-bottom: 30px;
+}
+.portfolioItemInitial.SHOWREEL{
+  justify-content: center;
+  color: #D1F09F;
+}
+.portfolioItemTitle{
+  transition: all 1s ease;
+}
+.portfolioItem:hover .portfolioItemTitle{
+  opacity: 0;
+  transition: all .2s ease;
+}
+.portfolioItemTag{
+  opacity: 1;
+  transition: all .7s;
+}
+.portfolioItem:hover .portfolioItemTag{
+  opacity: 1;
+  scale: 1.5;
+}
+.portfolioItemHover{
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  grid-row: 1;
+  grid-column: 1;
+
+  height: inherit;
+
+  position: absolute;
+  inset: 0;
+
+  align-items: center;
+  justify-content: start;
+
+  padding-top: 30px;
+
+  gap: 40px;
+
+  transition: opacity .4s ease, scale .7s ease;
+  opacity: 0;
+  scale: .3;
+
+}
+.portfolioItem:hover .portfolioItemHover{
+  opacity: 1;
+  scale: 1;
+  transition: opacity 1.5s ease, scale .7s ease;
+}
+.portfolioItemHover h4{
+  writing-mode: horizontal-tb;
+}
+
+.hoverPic{
+  /* border: green 1px solid; */
+  width: 300px;
+  border-radius: 2rem;
+}
+
+
+
+
+/* This is the sidebar CSS */
+
+.sidebar{
+  width: auto;
+  /* border: 3px red solid; */
+}
+.sidebarElement{
+  padding: 0px 10px 0px 10px;
+  height: 100vh;
+  width: 30px;
+  position: relative;
+  display: flex;
+  box-shadow:
+    0 6px 6px #00000033,
+    0 0 20px #0000001a;
+  
+
+  transition: width .7s ease;
+}
+.sidebarElement .shine{
+  box-shadow: 
+    inset -2px 0 0 0 #ffffff80;
+}
+.sidebarElement h3{
+  letter-spacing: 30px;
+}
+.sidebar:hover .sidebarElement{
+  width: 150px;
+}
+.sidebar:hover .effect {
+  backdrop-filter: blur(10px);
+  transition: backdrop-filter 0s ease;
+}
+
+.sidebarTitles{
+  transition: all 1s ease;
+}
+.sidebar:hover .sidebarTitles{
+  opacity: 0;
+  transition: all .7s ease;
+}
+
+.containerHover{
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  align-items: center;
+  justify-content: start;
+  /* padding-top: 50px; */
+  transform: translateY(10%);
+  gap: 30px;
+  pointer-events: all;
+  z-index: 10;
+  transition: opacity 0s ease;
+}
+.sidebar:hover .containerHover{
+  opacity: 1;
+  transition: width 0s ease, opacity 2s ease;
+}
+
+.containerPortfolio,
+.containerContact {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+
+
+
+

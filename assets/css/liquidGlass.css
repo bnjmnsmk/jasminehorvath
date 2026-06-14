@@ -1,0 +1,52 @@
+/* This is the glass css */
+
+.effect {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  backdrop-filter: blur(2px);
+  filter: url(#glass-distortion);
+  overflow: hidden;
+  contain: paint;
+  clip-path: inset(0);
+  transition: backdrop-filter 0s ease;
+}
+
+.tint {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: #63636380;
+  opacity: .2;
+}
+
+.shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  box-shadow:
+    inset 2px 2px 1px 0 #ffffff80,
+    inset -1px -1px 1px 1px #ffffff80;
+}
+
+.text {
+  z-index: 3;
+  font-size: 2rem;
+  color: black;
+}
+
+a {  
+  text-decoration: none;
+  color: black;
+  transition: all 1s ease;
+  white-space: nowrap;
+  font-size: 3ch;
+}
+
+
+dock-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
