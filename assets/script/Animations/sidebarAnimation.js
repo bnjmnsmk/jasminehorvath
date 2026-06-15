@@ -14,7 +14,7 @@ export function UpdateOpacity() {
   );
 
   sidebar.style.opacity = normalizedVisible;
-  console.log(`Rect top:${rect.top} , Windowheight:${windowHeight} ,  Visible: ${visible} , Opacity:${normalizedVisible}` );
+  // console.log(`Rect top:${rect.top} , Windowheight:${windowHeight} ,  Visible: ${visible} , Opacity:${normalizedVisible}` );
   
 }
 
