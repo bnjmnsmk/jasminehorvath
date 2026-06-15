@@ -31,10 +31,6 @@ p {
   padding: 0px 10px 0px 10px;
   width: 350px;
 }
-a:hover{
-  color: rgb(139, 139, 139);
-  transition: all .2s ease;
-}
 
 .portfolioItems{
   height: calc(100vh - 200px); /* To make it more centered */
@@ -173,7 +169,7 @@ a:hover{
 }
 .sidebarElement{
   padding: 0px 10px 0px 10px;
-  height: 100vh;
+  height: auto;
   width: 30px;
   position: relative;
   display: flex;
@@ -215,12 +211,16 @@ a:hover{
   top: 0;
   align-items: center;
   justify-content: start;
-  /* padding-top: 50px; */
-  transform: translateY(10%);
+  padding-top: 150px;
+  /* transform: translateY(10%); */
   gap: 30px;
   pointer-events: all;
   z-index: 10;
   transition: opacity 0s ease;
+
+  box-shadow:
+    0 0px 0px #00000000,
+    0 0 0px #00000000;
 }
 .sidebar:hover .containerHover{
   opacity: 1;

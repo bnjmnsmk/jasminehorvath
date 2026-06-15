@@ -18,6 +18,8 @@ export class gridField{
         this.classname = classname
 
         this.container = document.querySelector(`.${this.classname}`);
+
+        this.place()
     }
 
     
@@ -25,6 +27,7 @@ export class gridField{
         this.container.style.gridRow = `${this.row} / span ${this.rowSpan}`;
         this.container.style.gridColumn = `${this.column} / span ${this.columnSpan}`;
     }
+
 
 }
 

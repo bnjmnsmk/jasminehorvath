@@ -1,0 +1,95 @@
+body{
+    margin: 0;
+    padding: 0;
+    max-height: 600vh;
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    grid-template-rows: 100vh auto 100vh;   
+}
+
+h3,h4 {
+  writing-mode:sideways-lr;
+  margin: 0;
+  white-space: nowrap;
+}
+
+
+.main{
+    background: url(/assets/pictures/bruatlist.png);
+}
+
+/* This is the sidebar CSS */
+
+.sidebar{
+  width: auto;
+  /* border: 3px red solid; */
+}
+.sidebarElement{
+  padding: 0px 10px 0px 10px;
+  height: auto;
+  width: 30px;
+  position: relative;
+  display: flex;
+  box-shadow:
+    0 6px 6px #00000033,
+    0 0 20px #0000001a;
+  
+
+  transition: width .7s ease;
+}
+.sidebarElement .shine{
+  box-shadow: 
+    inset -2px 0 0 0 #ffffff80;
+}
+.sidebarElement h3{
+  letter-spacing: 30px;
+}
+.sidebar:hover .sidebarElement{
+  width: 150px;
+}
+.sidebar:hover .effect {
+  backdrop-filter: blur(10px);
+  transition: backdrop-filter 0s ease;
+}
+
+.sidebarTitles{
+  transition: all 1s ease;
+}
+.sidebar:hover .sidebarTitles{
+  opacity: 0;
+  transition: all .7s ease;
+}
+
+.containerHover{
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  align-items: center;
+  justify-content: start;
+  padding-top: 150px;
+  /* transform: translateY(10%); */
+  gap: 30px;
+  pointer-events: all;
+  z-index: 10;
+  transition: opacity 0s ease;
+
+  box-shadow:
+    0 0px 0px #00000000,
+    0 0 0px #00000000;
+
+  /* border: red 1px solid; */
+}
+.sidebar:hover .containerHover{
+  opacity: 1;
+  transition: width 0s ease, opacity 2s ease;
+}
+
+.containerArchive,
+.containerStretching,
+.containerContact {
+    position: relative;
+    z-index: 1;
+    /* border: red 1px solid; */
+}
