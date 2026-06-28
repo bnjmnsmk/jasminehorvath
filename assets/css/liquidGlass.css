@@ -54,3 +54,8 @@ dock-card {
   align-items: center;
   justify-content: center;
 }
+dock-card-tag{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
