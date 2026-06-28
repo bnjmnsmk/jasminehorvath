@@ -11,26 +11,18 @@ body{
 body::-webkit-scrollbar{
     display: none;
 }
-
 h3,h4 {
   writing-mode:sideways-lr;
   margin: 0;
   white-space: nowrap;
 }
-
 .landingPage{
   background-image: url(../pictures/landingPageFiller.png);
   background-size: cover;
   background-position: center 70%;
 }
 
-.sidebar{
-  opacity: 0;
-  width: 50px;
-  transform: translateZ(0);
-  transition: width 1s ease, opacity 1s ease;
-  /* will-change: opacity, filter; */
-}
+
 .sidebar .text{
   display: grid;
   height: 400vh;
@@ -39,23 +31,40 @@ h3,h4 {
   align-items: center;
 }
 
+
+
+/* Fixed sidebar properties */
+/* NEEDS THE SIDEBAR JS ASWELL!!! */
+.sidebarHover{
+  display: flex;
+  flex-direction: column;
+  /* border: 3px red solid; */
+  
+  align-items: center;
+  gap: 10px;
+  padding-top: 150px;
+  font-size: .8rem;
+  z-index: 1;
+  position: sticky;
+  top : 0;
+  width: 150px;
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: transform 1s ease, opacity .5s;
+}
+.sidebar{
+  opacity: 0;
+  width: 50px;
+  transform: translateZ(0);
+  transition: width 1s ease, opacity 1s ease;
+  /* will-change: opacity, filter; */
+  overflow: hidden;
+}
 .sidebar .shine{
   box-shadow: 
     inset -2px 0 0 0 #ffffff80;
 }
-
-.sidebar:hover{
-  opacity: 1;
-  width: 300%;
-}
-
-.sidebarElement{
-  transition: opacity 1s ease-in;
-}
-.sidebar:hover .sidebarElement{
-  opacity: 0;
-  transition: opacity 0s ease;
-}
+/* Fixed sidebar properties */
 
 
 

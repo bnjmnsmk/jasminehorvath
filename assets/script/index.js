@@ -33,6 +33,8 @@ const sidebarContact = new gridField({row : 4, column : 1, classname : "sidebarC
 
 const portfolioItems = new gridField({row : 3, column : 1, columnSpan : 2, classname : "portfolioItems"});
 
+const sidebarHover = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 1, classname : "sidebarHover"});
+
 
 const options = {
   root: null, // null = viewport
@@ -40,13 +42,17 @@ const options = {
 };
 
 const elementVis = document.querySelector(".sidebarElement");
-const elementUnvis = document.querySelector(".plsdontseeme")
+const elementUnvis = document.querySelector(".plsdontseeme");
 const sideBarAsElement = document.querySelector(".sidebar");
+const sidebarHoverAsElement = document.querySelector(".sidebarHover");
+const sideBarElements = document.querySelectorAll(".sidebarElement");
+
 
 const observerVis = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       sideBarAsElement.style.opacity = "1"
+      sidebarHoverAsElement.style.display = "flex"
     }
   });
 }, options);
@@ -55,6 +61,7 @@ const observerUnvis = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       sideBarAsElement.style.opacity = "0"
+      sidebarHoverAsElement.style.display = "none"
     }
   });
 }, options);
@@ -62,11 +69,24 @@ const observerUnvis = new IntersectionObserver((entries) => {
 observerVis.observe(elementVis);    
 observerUnvis.observe(elementUnvis);
 
-    
 
+sidebarHoverAsElement.addEventListener("mouseenter", () => {
+  sideBarAsElement.style.width = "300%"
+  sidebarHoverAsElement.style.transform = "translateX(0)"
+  sidebarHoverAsElement.style.opacity = "1"
 
-
-
-// const sideBar = new sidebar({rowSpan: 3, classname: "sidebar", NumOfRows: 3})
-// sideBar.setHeight()
-// sideBar.place()
+  sideBarElements.forEach((el)=> {
+    el.style.transition = "all 0s"
+    el.style.opacity = "0"
+  })
+})
+sidebarHoverAsElement.addEventListener("mouseleave", () => {
+  sideBarAsElement.style.width = "100%"
+  sidebarHoverAsElement.style.transform = "translateX(-100px)"
+  sidebarHoverAsElement.style.opacity = "0"
+  
+  sideBarElements.forEach((el)=> {
+    el.style.transition = "all 1s"
+    el.style.opacity = "1"
+  })
+})
