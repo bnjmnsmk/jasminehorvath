@@ -104,6 +104,12 @@ p {
   justify-content: center;
   color: #D1F09F;
 }
+.portfolioItemHover.SHOWREEL{
+  display: flex;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+}
 .portfolioItemTitle{
   transition: all 1s ease;
 }
