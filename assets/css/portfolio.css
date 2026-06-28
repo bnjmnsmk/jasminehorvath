@@ -3,8 +3,8 @@ body{
     padding: 0;
     height: 200vh;
     display: grid;
-    grid-template-columns: 30px 1fr;
-    grid-template-rows: 100vh 100vh;   
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: repeat(2, 1fr);   
 }
 body::-webkit-scrollbar{
     display: none;
@@ -159,81 +159,48 @@ p {
 }
 
 
-
-
-/* This is the sidebar CSS */
-
-.sidebar{
-  width: auto;
+.sidebar .text{
+  display: grid;
+  height: 200vh;
+  grid-template-rows: repeat(2, 1fr);
   /* border: 3px red solid; */
+  align-items: center;
 }
-.sidebarElement{
-  padding: 0px 10px 0px 10px;
-  height: auto;
-  width: 30px;
-  position: relative;
-  display: flex;
-  box-shadow:
-    0 6px 6px #00000033,
-    0 0 20px #0000001a;
-  
 
-  transition: width .7s ease;
+/* Fixed sidebar properties */
+/* NEEDS THE SIDEBAR JS ASWELL!!! */
+.sidebarHover{
+  display: flex;
+  flex-direction: column;
+  /* border: 3px red solid; */
+  
+  align-items: center;
+  gap: 10px;
+  padding-top: 150px;
+  font-size: .8rem;
+  z-index: 1;
+  position: sticky;
+  top : 0;
+  width: 150px;
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: transform 1s ease, opacity .5s;
 }
-.sidebarElement .shine{
+.sidebar{
+  opacity: 1;
+  width: 50px;
+  transform: translateZ(0);
+  transition: width 1s ease, opacity 1s ease;
+  overflow: hidden;
+}
+.sidebar .shine{
   box-shadow: 
     inset -2px 0 0 0 #ffffff80;
 }
-.sidebarElement h3{
+.sidebarElement{
   letter-spacing: 30px;
 }
-.sidebar:hover .sidebarElement{
-  width: 150px;
-}
-.sidebar:hover .effect {
-  backdrop-filter: blur(10px);
-  transition: backdrop-filter 0s ease;
-}
-
-.sidebarTitles{
-  transition: all 1s ease;
-}
-.sidebar:hover .sidebarTitles{
-  opacity: 0;
-  transition: all .7s ease;
-}
-
-.containerHover{
-  opacity: 0;
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  align-items: center;
-  justify-content: start;
-  padding-top: 150px;
-  /* transform: translateY(10%); */
-  gap: 30px;
-  pointer-events: all;
-  z-index: 10;
-  transition: opacity 0s ease;
-
-  height: fit-content;
-
-  box-shadow:
-    0 0px 0px #00000000,
-    0 0 0px #00000000;
-}
-.sidebar:hover .containerHover{
-  opacity: 1;
-  transition: width 0s ease, opacity 2s ease;
-}
-
-.containerPortfolio,
-.containerContact {
-    position: relative;
-    z-index: 1;
-}
+/* Fixed sidebar properties */
 
 
 

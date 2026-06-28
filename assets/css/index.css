@@ -22,7 +22,6 @@ h3,h4 {
   background-position: center 70%;
 }
 
-
 .sidebar .text{
   display: grid;
   height: 400vh;
@@ -30,8 +29,6 @@ h3,h4 {
   /* border: 3px red solid; */
   align-items: center;
 }
-
-
 
 /* Fixed sidebar properties */
 /* NEEDS THE SIDEBAR JS ASWELL!!! */
@@ -63,6 +60,9 @@ h3,h4 {
 .sidebar .shine{
   box-shadow: 
     inset -2px 0 0 0 #ffffff80;
+}
+.sidebarElement{
+  letter-spacing: 30px;
 }
 /* Fixed sidebar properties */
 
