@@ -218,6 +218,8 @@ p {
   z-index: 10;
   transition: opacity 0s ease;
 
+  height: fit-content;
+
   box-shadow:
     0 0px 0px #00000000,
     0 0 0px #00000000;

@@ -4,7 +4,7 @@ body{
     max-height: 600vh;
     display: grid;
     grid-template-columns: 30px 1fr;
-    grid-template-rows: 100vh auto 100vh;   
+    grid-template-rows: auto 100vh;   
 }
 
 h3,h4 {
@@ -15,13 +15,83 @@ h3,h4 {
 
 
 .main{
-    background: url(/assets/pictures/bruatlist.png);
+  display: flex; 
+  background: #E7E7E7;
+  flex-direction: column;
+  /* align-items: center; */
+
+}
+.intro{
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro p{
+  font-size: 2rem;
+  
+}
+
+.tagsContainer{ 
+  display: flex;
+  border: red 1px solid;
+  /* width: 100%; */
+  height: fit-content;
+  padding: 5% 15% 5% 15%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.tagWrapper{
+  position: relative;
+  height: 50px;
+  width: 150px;
+  /* border: blue 2px solid; */
+  border-radius: 2rem;
+}
+.tagWrapper dock-card{
+  /* border-radius: 2rem; */
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.tagWrapper .tint,
+.tagWrapper .shine,
+.tagWrapper .effect{
+  border-radius: 2rem;
+}
+.tagWrapper .text{
+  height: inherit;
+  width: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tagWrapper h6{
+  margin: 0;
+  z-index: 10;
+  position: relative;
+  font-size: 1rem;
+}
+.tag{
+  width: 100px;
+  height: 50px;
+}
+.tag div{
+  width: inherit;
+  height: inherit;
+  /* position: static; */
 }
 
 /* This is the sidebar CSS */
 
 .sidebar{
   width: auto;
+  height: auto;
   /* border: 3px red solid; */
 }
 .sidebarElement{
@@ -30,9 +100,9 @@ h3,h4 {
   width: 30px;
   position: relative;
   display: flex;
-  box-shadow:
-    0 6px 6px #00000033,
-    0 0 20px #0000001a;
+  /* box-shadow: */
+    /* 0 6px 6px #00000033, */
+    /* 0 0 20px #0000001a; */
   
 
   transition: width .7s ease;
@@ -74,6 +144,8 @@ h3,h4 {
   pointer-events: all;
   z-index: 10;
   transition: opacity 0s ease;
+
+  height: fit-content;
 
   box-shadow:
     0 0px 0px #00000000,

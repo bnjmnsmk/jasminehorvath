@@ -48,6 +48,6 @@ export class sidebar extends gridField{
 
     setHeight(){
         this.container.style.display = `grid`
-        this.container.style.gridTemplateRows = `repeat(${this.NumOfRows}, 100vh)`
+        this.container.style.gridTemplateRows = `repeat(${this.NumOfRows}, auto)`
     }
 }

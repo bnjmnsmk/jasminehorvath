@@ -9,14 +9,14 @@
   overflow: hidden;
   contain: paint;
   clip-path: inset(0);
-  transition: backdrop-filter 0s ease;
+  /* transition: backdrop-filter 0s ease; */
 }
 
 .tint {
   z-index: 1;
   position: absolute;
   inset: 0;
-  background: #63636380;
+  background: #ffffffff;
   opacity: .2;
 }
 
