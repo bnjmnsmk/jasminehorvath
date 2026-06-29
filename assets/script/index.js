@@ -74,3 +74,4 @@ sidebarHoverAsElement.addEventListener("mouseleave", () => {
     el.style.opacity = "1"
   })
 })
+
