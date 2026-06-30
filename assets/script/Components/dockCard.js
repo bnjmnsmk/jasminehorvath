@@ -21,7 +21,6 @@ class DockCardTag extends HTMLElement {
   }
  
   connectedCallback() {
-    const content = this.innerHTML;
     const tagName = this.getAttribute("data-tagName")
     this.innerHTML = `    
           <div class="effect"></div>
@@ -34,3 +33,36 @@ class DockCardTag extends HTMLElement {
   }
 }
 customElements.define("dock-card-tag", DockCardTag);
+
+class ArchiveElement extends HTMLElement {
+  constructor(){
+    super();
+  }
+  connectedCallback(){
+    const year = this.getAttribute("data-year")
+    const title = this.getAttribute("data-title")
+
+    this.innerHTML = `
+    <a href="">
+      <div class="archiveElement">${title}</div>
+    </a>
+
+    <style>
+      .archiveElement{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 40px;
+        background-color: #B0B0B0;
+        width: 400px;
+        height: 250px;
+      }
+      a:hover{
+
+      }
+    </style>
+
+    `
+  }
+}
+customElements.define("archive-element", ArchiveElement);

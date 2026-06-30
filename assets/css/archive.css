@@ -84,3 +84,32 @@ dock-card-tag{
   cursor: pointer;
   user-select: none;
 }
+
+.wrapper{
+  padding: 50px 100px 50px 100px;
+}
+.year{
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  grid-row: 50px;
+  flex-direction: column;
+  color: #595959;
+}
+.hr{
+  display: grid;
+  align-items: center;
+  padding: 0px 70% 0px 20px;
+}
+hr{
+  height: 1px;
+  background-color: #595959;
+  margin: 0;
+}
+
+.archiveContainer{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  row-gap: 40px;
+}
+

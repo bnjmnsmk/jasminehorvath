@@ -8,8 +8,41 @@ class Tags{
         this.tags.has(string)
             ?this.tags.delete(string)
             :this.tags.add(string)
-    } 
+    }
+    
+    filterElements(){
+        const archiveElements = document.querySelectorAll("archive-element");
+        archiveElements.forEach(element => {
+            const tagsArray = element.getAttribute("data-tags").split(",");
+            // console.log(tagsArray)
+            
+            const hasMatch = tagsArray.some(item => this.tags.has(item))
+
+            if (hasMatch) 
+                element.style.display = "grid"
+            else    
+                element.style.display = "none"
+        })
+        if (this.tags.size == 0)
+            archiveElements.forEach(element => {
+                element.style.display = "grid"
+            })
+
+        console.log(this.tags)
+    }
+
+    clearElements(){
+        const archiveElements = document.querySelectorAll("archive-element");
+        archiveElements.forEach(element => {
+            element.style.display = "grid"
+        })
+
+        this.tags.clear();
+    }
+    
 }
+
+
 function dynamicGeneration_dockCardTags(tagNames, tagContainer){
     tagNames.forEach(tagName => {
 
@@ -41,10 +74,14 @@ function tagButton_Click(tags, activeTags)
 
             const attributeName = tag.getAttribute("data-tagName");
             // Adds it to the active Tags 
-            activeTags.toggle()  
-            // console.log(activeTags)
+            activeTags.toggle(attributeName)  
+            console.log(activeTags)
+            activeTags.filterElements();
+            console.log("Clicked")
         });
     });
+
+    
 }
 
 function assignEvents_clearButton_Click(clearButton, func, tags){
@@ -58,6 +95,7 @@ function clearButton_Click(tags){
         tint.classList.remove("active");
         tagTitle.classList.remove("active");
     });
+    activeTags.clearElements();
 }
 
 const contact = new gridField({row: 2, column: 1, columnSpan: 2, classname: "contact"});
@@ -70,7 +108,7 @@ const tagNames = ["VFX","3D","Concept design","Game design",
                  "Motion design","Digital Art","Animation","Character design","Enviroment design",
                  "Textile design","Jewellery","AI","Mixed media","Fashion"];
 const tagContainer = document.querySelector(".tags");
-dynamicGeneration_dockCardTags(tagNames, tagContainer); //WORKS
+dynamicGeneration_dockCardTags(tagNames, tagContainer);
 
 const tags = tagContainer.querySelectorAll(".tag");
 const activeTags = new Tags();
@@ -78,4 +116,34 @@ assignEvents_tagButton_Click(tagButton_Click, tags, activeTags);
 
 const clearButton = document.querySelector(".clearButton");
 assignEvents_clearButton_Click(clearButton, clearButton_Click, tags);
+
+
+function dynamicGeneration_archiveElements(data){
+
+    data.forEach(project => {
+        const archiveContainer = document.querySelector(`.wrapper [data-year="${project.year}"]`);
+        // console.log(project.year, archiveContainer)
+        const archiveElement = document.createElement("archive-element");
+        archiveElement.setAttribute("data-year", project.year);
+        archiveElement.setAttribute("data-title", project.title);
+        archiveElement.setAttribute("data-tags", project.tags)
+
+        // console.log(project.title, project.year, archiveElement.getAttribute("data-tags").split(","));
+        archiveContainer.appendChild(archiveElement);
+
+        // archiveContainer.style.display = archiveContainer.hasChildNodes()
+        //     ?"grid"
+        //     :"none"
+
+        
+        
+    })
+    document.dispatchEvent(new Event("archiveGenerated"));
+}
+async function getArchiveData() {
+    const res = await fetch("https://jasminehorvath-backendapi.onrender.com/archive");
+    const data = await res.json();
+    dynamicGeneration_archiveElements(data);
+}
+getArchiveData();
 
