@@ -28,7 +28,15 @@ class Tags{
                 element.style.display = "grid"
             })
 
-        console.log(this.tags)
+        // console.log(this.tags)
+        const wrappers = document.querySelectorAll('.wrapper');
+        wrappers.forEach(wrapper => {
+            const archiveElements = wrapper.querySelectorAll('archive-element')
+                const allHidden = [...archiveElements].every(element => {
+                    return getComputedStyle(element).display === 'none';
+                })
+            wrapper.style.display = allHidden ? 'none' : 'grid';
+        })
     }
 
     clearElements(){
@@ -38,6 +46,11 @@ class Tags{
         })
 
         this.tags.clear();
+
+        const wrappers = document.querySelectorAll('.wrapper')
+        wrappers.forEach(wrapper => {
+            wrapper.style.display = "grid";
+        })
     }
     
 }
@@ -75,10 +88,11 @@ function tagButton_Click(tags, activeTags)
             const attributeName = tag.getAttribute("data-tagName");
             // Adds it to the active Tags 
             activeTags.toggle(attributeName)  
-            console.log(activeTags)
+            // console.log(activeTags)
             activeTags.filterElements();
-            console.log("Clicked")
+            // console.log("Clicked")
         });
+
     });
 
     
@@ -96,6 +110,8 @@ function clearButton_Click(tags){
         tagTitle.classList.remove("active");
     });
     activeTags.clearElements();
+
+    const wrappers = document.querySelectorAll()
 }
 
 const contact = new gridField({row: 2, column: 1, columnSpan: 2, classname: "contact"});
