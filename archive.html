@@ -13,6 +13,32 @@
     <link rel="stylesheet" href="assets/css/liquidGlass.css">
 <body>
 
+
+
+    <div class="sidebarHover">
+            <a href="index.html">Main</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="archive.html">Archive</a>
+            <a href="">PRISM Modell</a>
+            <a href="">About</a>
+            <a href="">Timeline</a>
+            <a href="">Contact</a>
+    </div>
+
+    <aside class="sidebarWrap"> <!-- this must be exactly as tall as row1 -->
+        <div class="sidebarSticky">
+            <h4 class="sidebarArchive sidebarElement">Archive</h4>
+        </div>
+    </aside>
+
+    <h4 class="sidebarContact sidebarElement">Contact</h4>
+    
+    <div class="sidebar">    
+        <dock-card>
+            
+        </dock-card>
+    </div>
+
     <div class="main">
 
         <div class="intro">
@@ -20,35 +46,23 @@
         </div>
 
         <div class="divider">
+            <span class="tagResultsCounter"></span>
             <span class="clearButton">clear filters</span>
         </div>
 
-        <div class="tags">
-        </div>
+        
+        <div class="tags"></div>
     
+
+
         <div class="archive">
             <div class="wrapper">
                 <div class="year">
                     <h2>2026</h2><div class="hr"><hr></div>
                 </div>
-                <div class="archiveContainer" data-year="2026">
-                    <!-- <a href="">
-                        <div class="archiveElement">Something</div>
-                    </a>
-                    <a href="" data-year="2025" >
-                        <div class="archiveElement">Something</div>
-                    </a>
-                    <a href="" data-year="2026">
-                        <div class="archiveElement">Something</div>
-                    </a>
-                    <a href="" data-year="2026">
-                        <div class="archiveElement">Something</div>
-                    </a>
-                    <a href="" data-year="2026">
-                        <div class="archiveElement">Something</div>
-                    </a> -->
-                </div>
+                <div class="archiveContainer" data-year="2026"></div>
             </div>
+            
             <div class="wrapper">
                 <div class="year">
                     <h2>2025</h2><div class="hr"><hr></div>
@@ -78,6 +92,8 @@
             </div>
             
         </div>
+
+        <span class="updatedAt">Last updated: 14.04.2026.</span>
 
     </div>
 

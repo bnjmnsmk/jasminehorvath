@@ -12,14 +12,18 @@ class Tags{
     
     filterElements(){
         const archiveElements = document.querySelectorAll("archive-element");
+        let elementCounter = 0;
         archiveElements.forEach(element => {
             const tagsArray = element.getAttribute("data-tags").split(",");
             // console.log(tagsArray)
             
             const hasMatch = tagsArray.some(item => this.tags.has(item))
 
-            if (hasMatch) 
+            if (hasMatch){
                 element.style.display = "grid"
+                elementCounter++;
+            }
+                
             else    
                 element.style.display = "none"
         })
@@ -27,8 +31,6 @@ class Tags{
             archiveElements.forEach(element => {
                 element.style.display = "grid"
             })
-
-        // console.log(this.tags)
         const wrappers = document.querySelectorAll('.wrapper');
         wrappers.forEach(wrapper => {
             const archiveElements = wrapper.querySelectorAll('archive-element')
@@ -37,12 +39,15 @@ class Tags{
                 })
             wrapper.style.display = allHidden ? 'none' : 'grid';
         })
+        updatetagResultsCounter();
     }
 
     clearElements(){
         const archiveElements = document.querySelectorAll("archive-element");
+        let elementCounter = 0;
         archiveElements.forEach(element => {
             element.style.display = "grid"
+            elementCounter++;
         })
 
         this.tags.clear();
@@ -51,8 +56,26 @@ class Tags{
         wrappers.forEach(wrapper => {
             wrapper.style.display = "grid";
         })
+        updatetagResultsCounter();
     }
-    
+}
+
+function updatetagResultsCounter(init=false){
+
+    const archiveElements = document.querySelectorAll("archive-element");
+    var elementCounter = 0;
+    archiveElements.forEach(element => {
+        if (element.style.display == "grid")
+            elementCounter++;
+    })
+    const elementCounterWidget = document.querySelector(".tagResultsCounter")
+    if (init)
+        elementCounterWidget.textContent = `Use tags to filter projects // 26 results`
+    else{
+        elementCounterWidget.textContent = elementCounter >= 10 
+            ? `Use tags to filter projects // ${elementCounter} results`
+            : `Use tags to filter projects // 0${elementCounter} results`
+    }
 }
 
 
@@ -111,11 +134,46 @@ function clearButton_Click(tags){
     });
     activeTags.clearElements();
 
-    const wrappers = document.querySelectorAll()
+
 }
 
 const contact = new gridField({row: 2, column: 1, columnSpan: 2, classname: "contact"});
 const main = new gridField({row : 1, column : 1, columnSpan : 2, classname : "main", })
+
+const sideBar = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 2, classname : "sidebar"});
+
+const sidebarHover = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 1, classname : "sidebarHover"});
+
+const sidebarPortfolio = new gridField({row : 1, column : 1, classname : "sidebarWrap"});
+
+const sidebarContact = new gridField({row : 2, column : 1, classname : "sidebarContact"});
+
+// const sidebarHover = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 1, classname : "sidebarHover"});
+
+const sideBarAsElement = document.querySelector(".sidebar");
+const sidebarHoverAsElement = document.querySelector(".sidebarHover");
+const sideBarElements = document.querySelectorAll(".sidebarElement");
+
+sidebarHoverAsElement.addEventListener("mouseenter", () => {
+  sideBarAsElement.style.width = "300%"
+  sidebarHoverAsElement.style.transform = "translateX(0)"
+  sidebarHoverAsElement.style.opacity = "1"
+
+  sideBarElements.forEach((el)=> {
+    el.style.transition = "all 0s"
+    el.style.opacity = "0"
+  })
+})
+sidebarHoverAsElement.addEventListener("mouseleave", () => {
+  sideBarAsElement.style.width = "100%"
+  sidebarHoverAsElement.style.transform = "translateX(-100px)"
+  sidebarHoverAsElement.style.opacity = "0"
+  
+  sideBarElements.forEach((el)=> {
+    el.style.transition = "all 1s"
+    el.style.opacity = "1"
+  })
+})
 
 const tagNames = ["VFX","3D","Concept design","Game design",
                  "Sound design","Projection mapping","Light art",
@@ -160,6 +218,8 @@ async function getArchiveData() {
     const res = await fetch("https://jasminehorvath-backendapi.onrender.com/archive");
     const data = await res.json();
     dynamicGeneration_archiveElements(data);
+    updatetagResultsCounter(true)
+
 }
 getArchiveData();
 

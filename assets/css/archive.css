@@ -75,8 +75,12 @@ dock-card-tag{
 
 .divider{
   display: flex;
-  justify-content: end;
-  padding: 70px 100px 0px 100px;
+  justify-content: space-between;
+  padding: 70px 100px 0px 120px;
+}
+.tagResultsCounter{
+  align-self: flex-start;
+  justify-self: start;
 }
 .clearButton{
   text-decoration:underline;
@@ -113,3 +117,86 @@ hr{
   row-gap: 40px;
 }
 
+.updatedAt{
+  align-self: center;
+  justify-self: center;
+  padding: 50px;
+}
+
+
+
+.sidebarWrap {
+  /* this element's box height = the scroll range the sticky child can move within */
+  height: 100%; /* stretches to match row1's auto height via align-items: stretch (default) */
+  /* border: 3px red solid; */
+  z-index: 1;
+}
+
+.sidebarSticky{
+  position: sticky;
+  top: 0;
+  height: 100vh;       /* key: same height as the viewport */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebarArchive {
+  /* position: sticky;
+  top: 0; */
+}
+
+.sidebar .text{
+  display: grid;
+  grid-template-rows: auto 100vh;
+  /* border: 3px red solid; */
+  align-items: center;
+}
+
+.sidebarElement{
+  z-index: 1;
+  font-size: 2rem;
+  align-self: center;
+  justify-self: center;
+}
+
+.sidebar :is(.shine, .text, .effect, .tint) {
+  border-radius: 0;
+}
+
+/* Fixed sidebar properties */
+/* NEEDS THE SIDEBAR JS ASWELL!!! */
+.sidebarHover{
+  display: flex;
+  flex-direction: column;
+  /* border: 3px red solid; */
+  align-items: center;
+  gap: 10px;
+  font-size: .8rem;
+  z-index: 2;
+  position: sticky;
+  top : 0;
+  height: 100vh;
+  width: 150px;
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: transform 1s ease, opacity .5s;
+}
+.sidebarHover a{
+  transform: translateY(150px);
+}
+.sidebar{
+  opacity: 1;
+  width: 50px;
+  transform: translateZ(0);
+  transition: width 1s ease, opacity 1s ease;
+  overflow: hidden;
+}
+.sidebar .shine{
+  box-shadow: 
+    inset -2px 0 0 0 #ffffff80;
+}
+.sidebarElement{
+  letter-spacing: 30px;
+}
+/* Fixed sidebar properties */

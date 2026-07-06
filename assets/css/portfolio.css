@@ -182,7 +182,7 @@ p {
   
   align-items: center;
   gap: 10px;
-  padding-top: 150px;
+  /* padding-top: 150px; */
   font-size: .8rem;
   z-index: 1;
   position: sticky;
@@ -191,6 +191,9 @@ p {
   opacity: 0;
   transform: translateX(-100px);
   transition: transform 1s ease, opacity .5s;
+}
+.sidebarHover a{
+  transform: translateY(150px);
 }
 .sidebar{
   opacity: 1;
