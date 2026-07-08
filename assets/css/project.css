@@ -1,0 +1,209 @@
+body{
+    margin: 0;
+    padding: 0;
+    max-height: 600vh;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: auto 100vh;   
+}
+body::-webkit-scrollbar{
+    display: none;
+}
+
+h3,h4 {
+  writing-mode:sideways-lr;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.main{
+  display: grid; 
+  background: #E7E7E7;
+  min-height: 100vh;
+  grid-template-columns: 50% 50%;
+}
+
+.leftColumnMain{
+    grid-column: 1;
+    /* border: 3px solid green; */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 50px 50px 50px 100px;
+}
+.navigateBack{
+    display: inline-block;
+    padding: 20px 100px 0px 120px;
+}
+.gallery{
+  height: 65vh;
+  /* border: 3px solid royalblue; */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.activeImage {
+    height: 50vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.activeImage img,
+.activeImage video {
+ 
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnails{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  /* border: 3px solid rosybrown; */
+  height: 15vh;
+  overflow-x: scroll; 
+  position: relative;
+}
+.thumbnails::-webkit-scrollbar{
+    display: none;
+}
+.thumbnails img,
+.thumbnails video {
+  /* height: 10vh; */
+  width: 16vh;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.thumbnails img:hover,
+.thumbnails video:hover {
+  opacity: .6;
+}
+
+.active{
+  border: 5px solid #D1F09F;
+  box-sizing: border-box;
+}
+.leftButton {
+    position: absolute;
+    left: 0;
+    bottom: 3%;
+    transform: translateY(-50%);
+    height: 50px;
+    z-index: 1;
+    font-size: 1.5rem;
+    opacity: .8;
+}
+
+.rightButton {
+    position: absolute;
+    right: 0;
+    bottom: 3%;
+    transform: translateY(-50%);
+    height: 50px;
+    z-index: 1;
+    font-size: 1.5rem;
+    opacity: .8;
+}
+
+
+.rightColumnMain{
+    grid-column: 2;
+    box-sizing: border-box;
+    /* border: 3px solid red; */
+    padding: 50px;
+}
+
+.projectTags{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.projectDescription{
+  font-size: 1.5rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.sidebarWrap {
+  z-index: 2;
+  /* this element's box height = the scroll range the sticky child can move within */
+  height: 100%; /* stretches to match row1's auto height via align-items: stretch (default) */
+  /* border: 3px red solid; */
+}
+
+.sidebarSticky{
+  position: sticky;
+  top: 0;
+  height: 100vh;       /* key: same height as the viewport */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar .text{
+  display: grid;
+  grid-template-rows: auto 100vh;
+  /* border: 3px red solid; */
+  align-items: center;
+}
+
+.sidebarElement{
+  z-index: 2;
+  font-size: 2rem;
+  align-self: center;
+  justify-self: center;
+}
+
+.sidebar :is(.shine, .text, .effect, .tint) {
+  border-radius: 0;
+}
+
+/* Fixed sidebar properties */
+/* NEEDS THE SIDEBAR JS ASWELL!!! */
+.sidebarHover{
+  display: flex;
+  flex-direction: column;
+  /* border: 3px red solid; */
+  align-items: center;
+  gap: 10px;
+  font-size: .8rem;
+  z-index: 3;
+  position: sticky;
+  top : 0;
+  height: 100vh;
+  width: 150px;
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: transform 1s ease, opacity .5s;
+}
+.sidebarHover a{
+  transform: translateY(150px);
+}
+.sidebar{
+  z-index: 1;
+  opacity: 1;
+  width: 50px;
+  transform: translateZ(0);
+  transition: width 1s ease, opacity 1s ease;
+  overflow: hidden;
+}
+.sidebar .shine{
+  box-shadow: 
+    inset -2px 0 0 0 #ffffff80;
+}
+.sidebarElement{
+  letter-spacing: 30px;
+}
+/* Fixed sidebar properties */

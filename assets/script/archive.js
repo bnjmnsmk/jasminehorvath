@@ -219,7 +219,11 @@ async function getArchiveData() {
     const data = await res.json();
     dynamicGeneration_archiveElements(data);
     updatetagResultsCounter(true)
+    document.dispatchEvent(new Event("dataLoaded"));
 
 }
+document.addEventListener("dataLoaded", ()=>{
+    console.log("docs Loaded")
+})
 getArchiveData();
 

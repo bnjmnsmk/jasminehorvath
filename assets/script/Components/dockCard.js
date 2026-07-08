@@ -43,7 +43,7 @@ class ArchiveElement extends HTMLElement {
     const title = this.getAttribute("data-title")
 
     this.innerHTML = `
-    <a href="">
+    <a href="project.html?title=${title}">
       <div class="archiveElement">${title}</div>
     </a>
 
@@ -66,3 +66,43 @@ class ArchiveElement extends HTMLElement {
   }
 }
 customElements.define("archive-element", ArchiveElement);
+
+class DisplayTag extends HTMLElement {
+
+  set Tag(value){
+    this.tag = value
+    this.render()
+  }
+
+  constructor(){
+    super();
+  }
+
+  render(){
+    this.innerHTML = `
+    <div class="tagContainer">
+      <h2>${this.tag}</h2>
+    </div>
+
+    <style>
+      .tagContainer{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 25px;
+        width: 160px;
+        border: 2px solid black;
+        border-radius: 30px;
+        font-size: .7rem;
+        text-wrap: nowrap;
+      }
+      
+      .tagContainer h2{
+        margin : 0px;
+      }
+      
+    </style>
+    `
+  }
+}
+customElements.define("display-tag", DisplayTag);

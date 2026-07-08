@@ -1,0 +1,207 @@
+import { sidebar, gridField } from "./Components/field.js";
+
+const contact = new gridField({row: 2, column: 1, columnSpan: 2, classname: "contact"});
+const main = new gridField({row : 1, column : 1, columnSpan : 2, classname : "main", })
+
+
+const sideBar = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 2, classname : "sidebar"});
+
+const sidebarHover = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 1, classname : "sidebarHover"});
+
+const sidebarPortfolio = new gridField({row : 1, column : 1, classname : "sidebarWrap"});
+
+const sidebarContact = new gridField({row : 2, column : 1, classname : "sidebarContact"});
+
+const sideBarAsElement = document.querySelector(".sidebar");
+const sidebarHoverAsElement = document.querySelector(".sidebarHover");
+const sideBarElements = document.querySelectorAll(".sidebarElement");
+
+sidebarHoverAsElement.addEventListener("mouseenter", () => {
+  sideBarAsElement.style.width = "300%"
+  sidebarHoverAsElement.style.transform = "translateX(0)"
+  sidebarHoverAsElement.style.opacity = "1"
+
+  sideBarElements.forEach((el)=> {
+    el.style.transition = "all 0s"
+    el.style.opacity = "0"
+  })
+})
+sidebarHoverAsElement.addEventListener("mouseleave", () => {
+  sideBarAsElement.style.width = "100%"
+  sidebarHoverAsElement.style.transform = "translateX(-100px)"
+  sidebarHoverAsElement.style.opacity = "0"
+  
+  sideBarElements.forEach((el)=> {
+    el.style.transition = "all 1s"
+    el.style.opacity = "1"
+  })
+})
+
+
+document.addEventListener("dataLoaded", ()=>{
+    console.log("docs Loaded")
+});
+
+async function loadProjectData(){
+
+    const params = new URLSearchParams(window.location.search);
+    const title = params.get("title");
+    console.log(title)
+
+    fetch("https://jasminehorvath-backendapi.onrender.com/archive")
+        .then(res => res.json())
+        .then(projects =>{
+            document.dispatchEvent(new Event("dataLoaded"));
+
+            const selectedProject = projects.find(
+                project => project.title === title
+            )  
+        updateElements(selectedProject)
+        
+        });
+        
+    
+}
+
+function updateElements(selectedProject){
+    const elements ={
+        title : document.querySelector(".projectTitle"),
+        year : document.querySelector(".projectYear"),
+        subTitle : document.querySelector(".projectSubtitle"),
+        contributors : document.querySelector(".projectContributors"),
+        tags : document.querySelector(".projectTags"),
+        description : document.querySelector(".projectDescription"),
+        
+    }
+    
+    elements.title.textContent = selectedProject.title
+    elements.year.textContent = selectedProject.year
+    elements.subTitle.textContent = selectedProject.subTitle
+    elements.description.textContent = selectedProject.description
+
+    if (selectedProject.contributor.length === 0){
+        elements.contributors.style.display = "none"
+    } else{
+        elements.contributors.textContent = selectedProject.contributor
+    }
+
+    selectedProject.tags.forEach(tag => {
+
+        // console.log(tag)
+        const displayTag = document.createElement("display-tag");
+        displayTag.Tag = tag;
+
+        elements.tags.appendChild(displayTag);
+    });
+}
+
+function loadGallery(media){
+
+    const activeImage = document.querySelector(".activeImage")
+    const activeVideo = activeImage.querySelector("video")
+    const activeImg = activeImage.querySelector("img")
+
+    if (media[0].includes(".mp4")){
+        activeVideo.setAttribute("src", media[0])
+        activeVideo.style.display = "block"
+        activeImg.style.display = "none"
+
+    }
+    else{
+        activeImg.setAttribute("src", media[0])
+        activeImg.style.display = "block"
+        activeVideo.style.display = "none"
+    }
+
+    const thumbnails = document.querySelector(".thumbnails")
+    media.forEach((filename, index) => {
+        const image = document.createElement("img")
+        const video = document.createElement("video")
+
+        if (filename.includes(".mp4")){
+            video.setAttribute("src", filename)
+            thumbnails.appendChild(video);
+
+            if (index === 0)
+                video.classList.add("active")
+
+            video.addEventListener("click", ()=>{
+                thumbnails.querySelectorAll("img").forEach(img =>{img.classList.remove("active")})
+                thumbnails.querySelectorAll("video").forEach(vid =>{vid.classList.remove("active")})
+                video.classList.add("active")
+                activeVideo.setAttribute("src", filename)
+                activeVideo.style.display = "block"
+                activeImg.style.display = "none"
+            })
+        }
+        else{
+            image.setAttribute("src", filename)
+            thumbnails.appendChild(image);
+            image.draggable = false;
+
+            if (filename === 0)
+                image.classList.add("active")
+
+            image.addEventListener("click", ()=>{
+                thumbnails.querySelectorAll("img").forEach(img =>{img.classList.remove("active")})
+                thumbnails.querySelectorAll("video").forEach(vid =>{vid.classList.remove("active")})
+                image.classList.add("active")
+                activeImg.setAttribute("src", filename)
+                activeImg.style.display = "block"
+                activeVideo.style.display = "none"
+            })
+        }
+        
+
+
+    })
+}
+
+const STATICMEDIA = [
+    "archive/reflectorium_1.mp4",
+    "archive/reflectorium_2.png",
+    "archive/reflectorium_3.png",
+    "archive/reflectorium_4_cover.png",
+    "archive/reflectorium_5.png",
+    "archive/reflectorium_6.png",
+    "archive/reflectorium_7.png",
+    "archive/reflectorium_8.png",
+    "archive/reflectorium_9.png",
+]
+
+const leftButton = document.querySelector(".leftButton")
+const rightButton = document.querySelector(".rightButton")
+const thumbnails = document.querySelector(".thumbnails")
+
+
+function updateButtons() {
+    // Disable left button at the start
+    leftButton.disabled = thumbnails.scrollLeft <= 0;
+
+    // Disable right button at the end
+    rightButton.disabled =
+        thumbnails.scrollLeft + thumbnails.clientWidth >= thumbnails.scrollWidth - 1;
+}
+
+leftButton.addEventListener("click", () => {
+    thumbnails.scrollBy({
+        left: -400,
+        behavior: "smooth"
+    });
+});
+
+rightButton.addEventListener("click", () => {
+    thumbnails.scrollBy({
+        left: 400,
+        behavior: "smooth"
+    });
+});
+
+thumbnails.addEventListener("scroll", updateButtons);
+
+// updateButtons();
+
+loadGallery(STATICMEDIA);
+loadProjectData();
+
+
