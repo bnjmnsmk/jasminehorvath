@@ -1,0 +1,138 @@
+body{
+    margin: 0;
+    padding: 0;
+    max-height: 600vh;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: auto 100vh;   
+    /* background-color: black; */
+}
+body::-webkit-scrollbar{
+    display: none;
+}
+
+h3,h4 {
+  writing-mode:sideways-lr;
+  margin: 0;
+  white-space: nowrap;
+}
+.main{
+    background-color: black;
+    display: flex;
+    z-index: 0;
+    /* align-items: center; */
+    justify-content: center;
+}
+.text{
+    margin: 100px 0 100px 0;
+    background-color: #E7E7E7;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+}
+.title{
+    width: 800px;
+}
+.title h1{
+    margin: 0;
+    font-size: 7rem;
+}
+.title h2{
+    margin: 0;
+    font-size: 1rem;
+}
+.description{
+    display: flex;
+    width: 600px;
+}
+.description p{
+    margin: 70px 0 100px 0;
+    font-size: 1rem;
+}
+
+.highlight{
+    background-color: #D1F09F;
+}
+.small{
+    font-size: .7rem;
+}
+.bold{
+    font-weight: bold;
+}
+
+
+
+
+
+.sidebarWrap {
+  z-index: 2;
+  /* this element's box height = the scroll range the sticky child can move within */
+  height: 100%; /* stretches to match row1's auto height via align-items: stretch (default) */
+  /* border: 3px red solid; */
+}
+
+.sidebarSticky{
+  position: sticky;
+  top: 0;
+  height: 100vh;       /* key: same height as the viewport */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar .text{
+  display: grid;
+  grid-template-rows: auto 100vh;
+  /* border: 3px red solid; */
+  align-items: center;
+}
+
+.sidebarElement{
+  z-index: 2;
+  font-size: 2rem;
+  align-self: center;
+  justify-self: center;
+}
+
+.sidebar :is(.shine, .text, .effect, .tint) {
+  border-radius: 0;
+}
+
+/* Fixed sidebar properties */
+/* NEEDS THE SIDEBAR JS ASWELL!!! */
+.sidebarHover{
+  display: flex;
+  flex-direction: column;
+  /* border: 3px red solid; */
+  align-items: center;
+  gap: 10px;
+  font-size: .8rem;
+  z-index: 3;
+  position: sticky;
+  top : 0;
+  height: 100vh;
+  width: 150px;
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: transform 1s ease, opacity .5s;
+}
+.sidebarHover a{
+  transform: translateY(150px);
+}
+.sidebar{
+  z-index: 1;
+  opacity: 1;
+  width: 50px;
+  transform: translateZ(0);
+  transition: width 1s ease, opacity 1s ease;
+  overflow: hidden;
+}
+.sidebar .shine{
+  box-shadow: 
+    inset -2px 0 0 0 #ffffff80;
+}
+.sidebarElement{
+  letter-spacing: 30px;
+}
+/* Fixed sidebar properties */
