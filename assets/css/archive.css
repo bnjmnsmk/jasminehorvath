@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Century Gothic";
+  src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
+}
+
 body{
     margin: 0;
     padding: 0;
@@ -5,7 +10,9 @@ body{
     display: grid;
     grid-template-columns: 50px 1fr;
     grid-template-rows: auto 100vh;   
-}
+    font-family: "Century Gothic";
+    letter-spacing: 3px
+  }
 body::-webkit-scrollbar{
     display: none;
 }
@@ -17,6 +24,7 @@ h3,h4 {
 }
 .tagName{
   margin: 0;
+  font-size: .8rem;
   user-select: none;
 }
 .main{
@@ -65,15 +73,13 @@ dock-card-tag{
 .tagTint.active{
   background: #adff28;
 }
-.tagName.active{
+.tagName.active {
   width: 175px;
   text-align: center;
-  font-size: 1.1rem;
-  box-shadow: 
-      inset 2px 2px 1px 0 #ffffff80, 
-      inset -1px -1px 1px 1px #ffffff;
-    border-radius: 50px;
-    padding: 7px 5px 7px 5px;
+  font-size: .78rem;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+  border-radius: 50px;
+  padding: 12px 7px; /* taller vertically */
 }
 
 .divider{
@@ -132,7 +138,7 @@ hr{
   /* this element's box height = the scroll range the sticky child can move within */
   height: 100%; /* stretches to match row1's auto height via align-items: stretch (default) */
   /* border: 3px red solid; */
-  z-index: 1;
+  z-index: 6;
 }
 
 .sidebarSticky{
@@ -158,7 +164,8 @@ hr{
 
 .sidebarElement{
   z-index: 1;
-  font-size: 2rem;
+  font-size: 1.5rem;
+  letter-spacing: 40px;
   align-self: center;
   justify-self: center;
 }
@@ -174,9 +181,9 @@ hr{
   flex-direction: column;
   /* border: 3px red solid; */
   align-items: center;
-  gap: 10px;
-  font-size: .8rem;
-  z-index: 2;
+  gap: 40px;
+  font-size: .5rem;
+  z-index: 7;
   position: sticky;
   top : 0;
   height: 100vh;
@@ -189,6 +196,7 @@ hr{
   transform: translateY(150px);
 }
 .sidebar{
+  z-index: 5;
   opacity: 1;
   width: 50px;
   transform: translateZ(0);

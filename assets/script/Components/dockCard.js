@@ -49,6 +49,7 @@ class ArchiveElement extends HTMLElement {
 
     <style>
       .archiveElement{
+        font-size: 1.3rem;
         display: flex;
         align-items: center;
         justify-content: center;

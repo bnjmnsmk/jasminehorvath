@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Century Gothic";
+  src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
+}
+
 body{
     margin: 0;
     padding: 0;
@@ -6,6 +11,8 @@ body{
     display: grid;
     grid-template-columns: 50px 1fr;
     grid-template-rows: repeat(4, 1fr);
+    font-family: "Century Gothic";
+    letter-spacing: 3px
     
 }
 body::-webkit-scrollbar{
@@ -38,9 +45,8 @@ h3,h4 {
   /* border: 3px red solid; */
   
   align-items: center;
-  gap: 10px;
-  /* padding-top: 150px; */
-  font-size: .8rem;
+  gap: 40px;
+  font-size: .5rem;
   z-index: 1;
   position: sticky;
   top : 0;
@@ -65,7 +71,8 @@ h3,h4 {
     inset -2px 0 0 0 #ffffff80;
 }
 .sidebarElement{
-  letter-spacing: 30px;
+  font-size: 1.5rem;
+  letter-spacing: 40px;
 }
 /* Fixed sidebar properties */
 
@@ -81,6 +88,7 @@ h3,h4 {
 .portfolioItems{
   height: calc(100vh - 200px); /* To make it more centered */
   display: flex;
+  flex-wrap: wrap;
   align-content: center;
   justify-content: space-around;
   padding: 100px 150px 100px 150px;
@@ -142,9 +150,7 @@ h3,h4 {
 }
 .portfolioItemTitle{
   padding-top: 30px;
-}
-.portfolioItemTag{
-  padding-bottom: 30px;
+  font-size: 1.7rem;
 }
 .portfolioItemInitial.SHOWREEL{
   justify-content: center;
@@ -163,10 +169,7 @@ h3,h4 {
   opacity: 0;
   transition: all .2s ease;
 }
-.portfolioItemTag{
-  opacity: 1;
-  transition: all .7s;
-}
+
 .portfolioItem:hover .portfolioItemTag{
   opacity: 1;
   scale: 1.5;
@@ -218,10 +221,14 @@ h3,h4 {
 .portfolioItems h5 {
   margin: 0;
 }
-.portfolioItems h6 {
+.portfolioItemTag{
+  padding-bottom: 30px;
   margin: 0;
   font-size: 1rem;
   color: #D1F09F;
+  font-size: .6rem;
+  opacity: 1;
+  transition: all .7s;
 }
 .portfolioItems p {
   font-size: 1rem;

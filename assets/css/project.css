@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Century Gothic";
+  src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
+}
+
 body{
     margin: 0;
     padding: 0;
@@ -5,6 +10,8 @@ body{
     display: grid;
     grid-template-columns: 50px 1fr;
     grid-template-rows: auto 100vh;   
+    font-family: "Century Gothic";
+    letter-spacing: 3px
 }
 body::-webkit-scrollbar{
     display: none;
@@ -121,6 +128,9 @@ h3,h4 {
   flex-wrap: wrap;
   gap: 30px;
 }
+.projectTags h2{
+  font-size: .8rem;
+}
 .projectDescription{
   font-size: 1.5rem;
 }
@@ -161,7 +171,8 @@ h3,h4 {
 
 .sidebarElement{
   z-index: 2;
-  font-size: 2rem;
+  font-size: 1.5rem;
+  letter-spacing: 40px;
   align-self: center;
   justify-self: center;
 }
@@ -177,8 +188,8 @@ h3,h4 {
   flex-direction: column;
   /* border: 3px red solid; */
   align-items: center;
-  gap: 10px;
-  font-size: .8rem;
+  gap: 40px;
+  font-size: .5rem;
   z-index: 3;
   position: sticky;
   top : 0;

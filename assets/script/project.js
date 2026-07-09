@@ -158,15 +158,16 @@ function loadGallery(media){
 }
 
 const STATICMEDIA = [
-    "archive/reflectorium_1.mp4",
-    "archive/reflectorium_2.png",
-    "archive/reflectorium_3.png",
-    "archive/reflectorium_4_cover.png",
-    "archive/reflectorium_5.png",
-    "archive/reflectorium_6.png",
-    "archive/reflectorium_7.png",
-    "archive/reflectorium_8.png",
-    "archive/reflectorium_9.png",
+    "archive/csont_es_bor/csont_es_bor_1.mp4"
+    // "archive/reflectorium/reflectorium_1.mp4",
+    // "archive/reflectorium/reflectorium_2.png",
+    // "archive/reflectorium/reflectorium_3.png",
+    // "archive/reflectorium/reflectorium_4_cover.png",
+    // "archive/reflectorium/reflectorium_5.png",
+    // "archive/reflectorium/reflectorium_6.png",
+    // "archive/reflectorium/reflectorium_7.png",
+    // "archive/reflectorium/reflectorium_8.png",
+    // "archive/reflectorium/reflectorium_9.png",
 ]
 
 const leftButton = document.querySelector(".leftButton")

@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Century Gothic";
+  src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
+}
+
 body{
     margin: 0;
     padding: 0;
@@ -5,6 +10,8 @@ body{
     display: grid;
     grid-template-columns: 50px 1fr;
     grid-template-rows: repeat(2, 1fr);   
+    font-family: "Century Gothic";
+    letter-spacing: 3px
 }
 body::-webkit-scrollbar{
     display: none;
@@ -18,11 +25,6 @@ h3,h4 {
 h5 {
   margin: 0;
 }
-h6 {
-  margin: 0;
-  font-size: 1rem;
-  color: #D1F09F;
-}
 p {
   font-size: 1rem;
   text-align: center;
@@ -35,6 +37,7 @@ p {
 .portfolioItems{
   height: calc(100vh - 200px); /* To make it more centered */
   display: flex;
+  flex-wrap: wrap;
   align-content: center;
   justify-content: space-around;
   padding: 100px 150px 100px 150px;
@@ -42,16 +45,6 @@ p {
   background-size: cover;
   margin: 0;
 }
-
-@keyframes bgAnimation{
-    from{
-        background-position: 0% 0%;
-    }
-    to{
-        background-position: 0% -1500%;
-    }
-}
-
 
 .portfolioItem{
   height: fit-content;
@@ -96,9 +89,16 @@ p {
 }
 .portfolioItemTitle{
   padding-top: 30px;
+  font-size: 1.7rem;
 }
 .portfolioItemTag{
   padding-bottom: 30px;
+  margin: 0;
+  font-size: 1rem;
+  color: #D1F09F;
+  font-size: .6rem;
+  opacity: 1;
+  transition: all .7s;
 }
 .portfolioItemInitial.SHOWREEL{
   justify-content: center;
@@ -116,10 +116,6 @@ p {
 .portfolioItem:hover .portfolioItemTitle{
   opacity: 0;
   transition: all .2s ease;
-}
-.portfolioItemTag{
-  opacity: 1;
-  transition: all .7s;
 }
 .portfolioItem:hover .portfolioItemTag{
   opacity: 1;
@@ -156,6 +152,7 @@ p {
 }
 .portfolioItemHover h4{
   writing-mode: horizontal-tb;
+  font-size: 1.5rem;
 }
 
 .hoverPic{
@@ -181,9 +178,8 @@ p {
   /* border: 3px red solid; */
   
   align-items: center;
-  gap: 10px;
-  /* padding-top: 150px; */
-  font-size: .8rem;
+  gap: 40px;
+  font-size: .5rem;
   z-index: 1;
   position: sticky;
   top : 0;
@@ -207,7 +203,8 @@ p {
     inset -2px 0 0 0 #ffffff80;
 }
 .sidebarElement{
-  letter-spacing: 30px;
+  font-size: 1.5rem;
+  letter-spacing: 40px;
 }
 /* Fixed sidebar properties */
 
