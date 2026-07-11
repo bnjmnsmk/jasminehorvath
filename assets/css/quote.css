@@ -1,18 +1,18 @@
-body{
-    margin: 0;
-    padding: 0;
-    height: 300vh;
-    display: grid;
-    grid-template-columns: 70px 1fr;
-    grid-template-rows: 100vh 100vh 100vh;
-    
-}
+
 body::-webkit-scrollbar{
     display: none;
 }
 
 .quote{
-    background-image: url("/assets/pictures/quote.png");
-    background-size: cover;
-    background-position: center 50%; /* Just pushed it up as much as I could */
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+.quote video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  z-index: -1;
 }

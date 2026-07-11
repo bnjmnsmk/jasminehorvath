@@ -1,7 +1,7 @@
 import { sidebar, gridField } from "./Components/field.js";
 import { UpdateOpacity } from "./Animations/sidebarAnimation.js";
 
-const wakeywakey = await fetch("https://jasminehorvath-backendapi.onrender.com/archive");
+// const wakeywakey = await fetch("https://jasminehorvath-backendapi.onrender.com/archive");
 
 const contact = new gridField({row: 4, column: 1, columnSpan: 2, classname: "contact"});
 
@@ -76,4 +76,21 @@ sidebarHoverAsElement.addEventListener("mouseleave", () => {
     el.style.opacity = "1"
   })
 })
+
+const portfolioItems = document.querySelectorAll(".portfolioItem");
+const isTouch = window.matchMedia("(hover: none)").matches;
+
+if (isTouch) {
+  portfolioItems.forEach(item => {
+    item.addEventListener("click", () => {
+      portfolioItems.forEach(other => {
+        if (other !== item) {
+          other.classList.remove("hovered");
+        }
+      });
+
+      item.classList.toggle("hovered");
+    });
+  });
+}
 
