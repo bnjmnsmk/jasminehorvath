@@ -301,13 +301,11 @@ h3,h4 {
     0 6px 6px #00000033,
     0 0 20px #0000001a;
 }
-.portfolioItem:hover,
-.portfolioItem.hovered{
+.portfolioItem:hover{
   width: 300px;
   height: 360px
 }
-.portfolioItem:hover .effect, 
-.portfolioItem.hovered .effect{
+.portfolioItem:hover .effect{
   backdrop-filter: blur(10px);
   transition: backdrop-filter 0s ease;
 }
@@ -335,8 +333,7 @@ h3,h4 {
   justify-content: space-between;
   height: inherit;
 }
-.portfolioItem:hover .portfolioItemInitial,
-.portfolioItem.hovered .portfolioItemInitial{
+.portfolioItem:hover .portfolioItemInitial {
   padding: 20px 10px 0 10px;
   align-items: start;
 }
@@ -359,14 +356,12 @@ h3,h4 {
 .portfolioItemTitle{
   transition: all 1s ease;
 }
-.portfolioItem:hover .portfolioItemTitle,
-.portfolioItem.hovered .portfolioItemTitle{
+.portfolioItem:hover .portfolioItemTitle{
   opacity: 1;
   transition: all .2s ease;
 }
 
-.portfolioItem:hover .portfolioItemTag,
-.portfolioItem.hovered .portfolioItemTag{
+.portfolioItem:hover .portfolioItemTag{
   opacity: 1;
   scale: 1;
 }
@@ -391,8 +386,7 @@ h3,h4 {
   scale: 0;
 
 }
-.portfolioItem:hover .portfolioItemHover,
-.portfolioItem.hovered .portfolioItemHover{
+.portfolioItem:hover .portfolioItemHover{
   display: flex;
   opacity: 1;
   scale: 1;
@@ -402,8 +396,7 @@ h3,h4 {
   display: none;
 }
 
-.portfolioItem:hover .hoverPic,
-.portfolioItem.hovered .hoverPic{
+.portfolioItem:hover .hoverPic{
   display: block;
 }
 .hoverPic{

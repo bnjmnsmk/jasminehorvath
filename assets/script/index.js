@@ -77,20 +77,4 @@ sidebarHoverAsElement.addEventListener("mouseleave", () => {
   })
 })
 
-const portfolioItems = document.querySelectorAll(".portfolioItem");
-const isTouch = window.matchMedia("(hover: none)").matches;
-
-if (isTouch) {
-  portfolioItems.forEach(item => {
-    item.addEventListener("click", () => {
-      portfolioItems.forEach(other => {
-        if (other !== item) {
-          other.classList.remove("hovered");
-        }
-      });
-
-      item.classList.toggle("hovered");
-    });
-  });
-}
 
