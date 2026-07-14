@@ -78,3 +78,26 @@ sidebarHoverAsElement.addEventListener("mouseleave", () => {
 })
 
 
+const items = document.querySelectorAll(".portfolioItem");
+const canHover = window.matchMedia("(hover: hover)").matches;
+
+items.forEach(item => {
+
+  if (canHover) {
+    console.log("IT CAN HOVER")
+    item.addEventListener("mouseenter", () => {
+      item.classList.add("portfolioItemExpanded");
+    });
+
+    item.addEventListener("mouseleave", () => {
+      item.classList.remove("portfolioItemExpanded");
+    });
+  } else {
+    console.log("TI CANT")
+    item.addEventListener("click", () => {
+      item.classList.toggle("portfolioItemExpanded");
+    });
+  }
+
+});
+
