@@ -9,184 +9,204 @@
     <link rel="stylesheet" href="/assets/css/liquidGlass.css">
     <link rel="stylesheet" href="/assets/css/quote.css">
     <link rel="stylesheet" href="/assets/css/index.css">
+    <link rel="stylesheet" href="/assets/css/mobileNavBar.css">
+
 
     <!-- <script type="module" src="assets/script/Animations/sidebarAnimation.js"></script> -->
     <script type="module" src="assets/script/Components/dockCard.js"></script>
 </head>
 <body>
 
-    <div class="sidebarHover">
+    <dock-card class="mobileNavBar">
+        <div class="mobileNavBarWrapper">
+            <span>☰</span><span class="navText">something</span>
+        </div>
+
+        <div class="mobileMenu">
+            <div class="divider"></div>
             <a href="index.html">Main</a>
             <a href="portfolio.html">Portfolio</a>
             <a href="archive.html">Archive</a>
             <a href="prismModel.html">PRISM Modell</a>
             <a href="">About</a>
-            <!-- <a href="">Timeline</a> -->
-            <a href="">Contact</a>
+        </div>
+    </dock-card>    
+
+    <div class="Page">
+        <div class="sidebarHover">
+                <a href="index.html">Main</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="archive.html">Archive</a>
+                <a href="prismModel.html">PRISM Modell</a>
+                <a href="">About</a>
+                <!-- <a href="">Timeline</a> -->
+                <a href="">Contact</a>
+        </div>
+        
+        <div class="sidebar">    
+            <dock-card>
+                <h4 class="sidebarMain sidebarElement makeItVisible">Main</h4>
+                <h4 class="sidebarPortfolio sidebarElement">Portfolio</h4>
+                <h4 class="sidebarContact sidebarElement">Contact</h4>
+            </dock-card>
+        </div>
+
+        <div class="landingPage">
+            <video autoplay muted loop playsinline preload="auto">
+                <source src="backgroundMedia/landing_website_1_phone.mp4" type="video/mp4" media="(max-width: 786px)">
+                <source src="backgroundMedia/landing_website_1_desktop.mp4" type="video/mp4">
+            </video>
+            <h1 class="plsdontseeme">CANT SEE MEE :P</h1>
+
+        </div>
+
+        <!-- The Quote part -->
+        <div class="quote">
+            <video autoplay muted loop playsinline preload="auto">
+                <source src="backgroundMedia/landing_website_2_phone.mp4" type="video/mp4" media="(max-width: 786px)">
+                <source src="backgroundMedia/landing_website_2_desktop.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="portfolioItems">
+            <dock-card class="portfolioItem">
+                <div class="portfolioItemHover">
+                    <h4>
+                        [THETA]
+                    </h4>
+                    <a href="">
+                        <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
+                    </a>                
+                    <p>
+                        A multi-layered experimental graphic novel combining narrative, visual, sound, and perception-based design that explores control, consciousness, and interpretation, presented through a live reading soirée with VJ performance as a Media Design BA diploma project. 
+                    </p>
+                    
+                </div>
+                <div class="portfolioItemInitial">
+                    <h4 class="portfolioItemTitle">[Theta]</h4>
+                    <h6 class="portfolioItemTag">gesamtkunstwerk</h6>
+                </div>
+                
+            </dock-card>
+            <dock-card class="portfolioItem">
+                <div class="portfolioItemHover">
+                    <h4>
+                        Indigo
+                    </h4>
+                    <a href="">
+                        <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
+                    </a>  
+                    <p>
+                        Concert visual design and live VJ performance at Müpa for Indigo’s first live band show.
+                    </p>
+                    
+                </div>
+                <div class="portfolioItemInitial">
+                    <h4 class="portfolioItemTitle">Indigo</h4>
+                    <h6 class="portfolioItemTag">VFX</h6>
+                </div>
+            </dock-card>
+            <dock-card class="portfolioItem">
+                <div class="portfolioItemHover">
+                    <h4>
+                        Franken Force
+                    </h4>
+                    <a href="">
+                        <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
+                    </a>  
+                    <p>
+                        A concept-driven Nike sneaker design and campaign film merging brand logic with narrative, inspired by Mary Shelley’s novel Frankenstein.
+                    </p>
+                    
+                </div>
+                <div class="portfolioItemInitial">
+                    <h4 class="portfolioItemTitle">Franken Force</h4>
+                    <h6 class="portfolioItemTag">VFX</h6>
+                </div>
+            </dock-card>
+            <dock-card class="portfolioItem">
+                <div class="portfolioItemHover">
+                    <h4>
+                        Félárnyékban Születő Test
+                    </h4>
+                    <a href="">
+                        <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
+                    </a>  
+                    <p>
+                        Abstract 3D animation using experimental PBR materials derived from organic surface textures. 
+                    </p>
+                    
+                </div>
+                <div class="portfolioItemInitial">
+                    <h4 class="portfolioItemTitle">Félárnyékban Születő Test</h4>
+                    <h6 class="portfolioItemTag">3D</h6>
+                </div>
+            </dock-card>
+            <dock-card class="portfolioItem">
+                <div class="portfolioItemHover">
+                    <h4>
+                        Top Boy
+                    </h4>
+                    <a href="">
+                        <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
+                    </a>  
+                    <p>
+                        A conceptual opening sequence for Top Boy that reinterprets grillz as expressive extensions of character identity through personalized 3D design. 
+                    </p>
+                    
+                </div>
+
+                <div class="portfolioItemInitial">
+                    <h4 class="portfolioItemTitle">Top Boy</h4>
+                    <h6 class="portfolioItemTag">VFX</h6>
+                </div>
+            </dock-card>
+            <dock-card class="portfolioItem">
+                <div class="portfolioItemHover">
+                    <h4>
+                        Relatív Metszet
+                    </h4>
+                    <a href="">
+                        <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
+                    </a>  
+                    <p>
+                        Site-specific installation for the Kőbánya Underground Festival translating the cellar system’s layered historical, geological, and cultural data into a dynamic spatial network of light and sound. 
+                    </p>
+                    
+                </div>
+                <div class="portfolioItemInitial">
+                    <h4 class="portfolioItemTitle">Relatív Metszet</h4>
+                    <h6 class="portfolioItemTag">installation</h6>
+                </div>
+            </dock-card>
+            <dock-card class="portfolioItem">
+                <div class="portfolioItemHover SHOWREEL">
+                    <h4>
+                        SHOWREEL
+                    </h4>
+                    <a href="">
+                        <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
+                    </a>                  
+                </div>
+                <div class="portfolioItemInitial SHOWREEL">
+                    <h4 class="portfolioItemTitle SHOWREEL">SHOWREEL</h4>
+                </div>
+            </dock-card>
+        </div>
+
+
+        <div class="contact">
+            <p class="email contactText">jasminehorvath@gmail.com</p>
+            <div class="links">
+                <a href="https://www.instagram.com/jasmine.hrvth" target="_blank" rel="noopener noreferrer" class="contactText">Instagram</a>
+                <a href="" target="_blank" rel="noopener noreferrer" class="contactText">SoundCloud</a>
+                <a href="https://itch.io/profile/jasminehrvth" target="_blank" rel="noopener noreferrer" class="contactText">itchio</a>
+            </div>
+            <p class="location contactText">Budapest, Hungary</p>
+            <p class="collabText contactText">Let's connect! Let's collab! Let's create together!</p>
+        </div>
     </div>
     
-    <div class="sidebar">    
-        <dock-card>
-            <h4 class="sidebarMain sidebarElement makeItVisible">Main</h4>
-            <h4 class="sidebarPortfolio sidebarElement">Portfolio</h4>
-            <h4 class="sidebarContact sidebarElement">Contact</h4>
-        </dock-card>
-    </div>
-
-    <div class="landingPage">
-        <video autoplay muted loop playsinline preload="auto">
-            <source src="backgroundMedia/landing_website_1_phone.mp4" type="video/mp4" media="(max-width: 786px)">
-            <source src="backgroundMedia/landing_website_1_desktop.mp4" type="video/mp4">
-        </video>
-        <h1 class="plsdontseeme">CANT SEE MEE :P</h1>
-
-    </div>
-
-    <!-- The Quote part -->
-    <div class="quote">
-         <video autoplay muted loop playsinline preload="auto">
-            <source src="backgroundMedia/landing_website_2_phone.mp4" type="video/mp4" media="(max-width: 786px)">
-            <source src="backgroundMedia/landing_website_2_desktop.mp4" type="video/mp4">
-        </video>
-    </div>
-
-    <div class="portfolioItems">
-        <dock-card class="portfolioItem">
-            <div class="portfolioItemHover">
-                <h4>
-                    [THETA]
-                </h4>
-                <a href="">
-                    <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
-                </a>                
-                <p>
-                    A multi-layered experimental graphic novel combining narrative, visual, sound, and perception-based design that explores control, consciousness, and interpretation, presented through a live reading soirée with VJ performance as a Media Design BA diploma project. 
-                </p>
-                
-            </div>
-            <div class="portfolioItemInitial">
-                <h4 class="portfolioItemTitle">[Theta]</h4>
-                <h6 class="portfolioItemTag">gesamtkunstwerk</h6>
-            </div>
-            
-        </dock-card>
-        <dock-card class="portfolioItem">
-            <div class="portfolioItemHover">
-                <h4>
-                    Indigo
-                </h4>
-                <a href="">
-                    <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
-                </a>  
-                <p>
-                    Concert visual design and live VJ performance at Müpa for Indigo’s first live band show.
-                </p>
-                
-            </div>
-            <div class="portfolioItemInitial">
-                <h4 class="portfolioItemTitle">Indigo</h4>
-                <h6 class="portfolioItemTag">VFX</h6>
-            </div>
-        </dock-card>
-        <dock-card class="portfolioItem">
-            <div class="portfolioItemHover">
-                <h4>
-                    Franken Force
-                </h4>
-                <a href="">
-                    <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
-                </a>  
-                <p>
-                    A concept-driven Nike sneaker design and campaign film merging brand logic with narrative, inspired by Mary Shelley’s novel Frankenstein.
-                </p>
-                
-            </div>
-            <div class="portfolioItemInitial">
-                <h4 class="portfolioItemTitle">Franken Force</h4>
-                <h6 class="portfolioItemTag">VFX</h6>
-            </div>
-        </dock-card>
-        <dock-card class="portfolioItem">
-            <div class="portfolioItemHover">
-                <h4>
-                    Félárnyékban Születő Test
-                </h4>
-                <a href="">
-                    <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
-                </a>  
-                <p>
-                    Abstract 3D animation using experimental PBR materials derived from organic surface textures. 
-                </p>
-                
-            </div>
-            <div class="portfolioItemInitial">
-                <h4 class="portfolioItemTitle">Félárnyékban Születő Test</h4>
-                <h6 class="portfolioItemTag">3D</h6>
-            </div>
-        </dock-card>
-        <dock-card class="portfolioItem">
-            <div class="portfolioItemHover">
-                <h4>
-                    Top Boy
-                </h4>
-                <a href="">
-                    <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
-                </a>  
-                <p>
-                    A conceptual opening sequence for Top Boy that reinterprets grillz as expressive extensions of character identity through personalized 3D design. 
-                </p>
-                
-            </div>
-
-            <div class="portfolioItemInitial">
-                <h4 class="portfolioItemTitle">Top Boy</h4>
-                <h6 class="portfolioItemTag">VFX</h6>
-            </div>
-        </dock-card>
-        <dock-card class="portfolioItem">
-            <div class="portfolioItemHover">
-                <h4>
-                    Relatív Metszet
-                </h4>
-                <a href="">
-                    <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
-                </a>  
-                <p>
-                    Site-specific installation for the Kőbánya Underground Festival translating the cellar system’s layered historical, geological, and cultural data into a dynamic spatial network of light and sound. 
-                </p>
-                
-            </div>
-            <div class="portfolioItemInitial">
-                <h4 class="portfolioItemTitle">Relatív Metszet</h4>
-                <h6 class="portfolioItemTag">installation</h6>
-            </div>
-        </dock-card>
-        <dock-card class="portfolioItem">
-            <div class="portfolioItemHover SHOWREEL">
-                <h4>
-                    SHOWREEL
-                </h4>
-                <a href="">
-                    <img class="hoverPic" src="/assets/pictures/bcg.png" alt="">
-                </a>                  
-            </div>
-            <div class="portfolioItemInitial SHOWREEL">
-                <h4 class="portfolioItemTitle SHOWREEL">SHOWREEL</h4>
-            </div>
-        </dock-card>
-    </div>
-
-
-    <div class="contact">
-        <p class="email contactText">jasminehorvath@gmail.com</p>
-        <div class="links">
-            <a href="https://www.instagram.com/jasmine.hrvth" target="_blank" rel="noopener noreferrer" class="contactText">Instagram</a>
-            <a href="" target="_blank" rel="noopener noreferrer" class="contactText">SoundCloud</a>
-            <a href="https://itch.io/profile/jasminehrvth" target="_blank" rel="noopener noreferrer" class="contactText">itchio</a>
-        </div>
-        <p class="location contactText">Budapest, Hungary</p>
-        <p class="collabText contactText">Let's connect! Let's collab! Let's create together!</p>
-    </div>
 
 
 
@@ -194,6 +214,7 @@
 </body>
 
     <script type="module" src="/assets/script/index.js"></script>
+    <script type="module" src="/assets/script/mobileNavBar.js"></script>
 
     <svg style="display: none">
         <filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%" filterUnits="userSpaceOnUse">
@@ -217,6 +238,4 @@
         <feDisplacementMap in="SourceGraphic" in2="softMap" scale="100" xChannelSelector="R" yChannelSelector="G" />
         </filter>
     </svg>
-
-
 </html>

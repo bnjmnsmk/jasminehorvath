@@ -1,0 +1,47 @@
+const navText = document.querySelector(".navText");
+const navBar = document.querySelector(".mobileNavBar");
+
+const sections = [
+    {
+        element: document.querySelector(".landingPage"),
+        text: "Main"
+    },
+    {
+        element: document.querySelector(".quote"),
+        text: "Main"
+    },
+    {
+        element: document.querySelector(".portfolioItems"),
+        text: "Portfolio"
+    },
+    {
+        element: document.querySelector(".contact"),
+        text: "Contact"
+    }
+];
+
+const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+
+        navText.textContent = entry.target.dataset.nav;
+
+        if (entry.target.classList.contains("landingPage")) {
+            navBar.style.opacity = "0";
+        } else {
+            navBar.style.opacity = "1";
+        }
+
+    }
+}, {
+    threshold: 0.96
+});
+
+sections.forEach(section => {
+    section.element.dataset.nav = section.text;
+    observer.observe(section.element);
+});
+
+
+navBar.addEventListener("click", () => {
+    navBar.classList.toggle("open");
+});

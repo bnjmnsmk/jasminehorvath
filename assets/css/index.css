@@ -2,8 +2,12 @@
   font-family: "Century Gothic";
   src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
 }
-
 body{
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.Page{
     margin: 0;
     padding: 0;
     height: 400vh;
@@ -251,7 +255,8 @@ h3,h4 {
 
 @media screen and (max-width: 768px){
   
- body{
+  .Page{
+    z-index: 0;
     margin: 0;
     padding: 0;
     height: 400vh;
@@ -426,19 +431,5 @@ h3,h4 {
 
   padding: 0px;
   width: 250px;
-}
-.contact{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 50px;
-  
-}
-.links{
-  margin: 0;
-  flex-direction: column;
-  text-align: center;
-  font-size: .5rem;
 }
 }
