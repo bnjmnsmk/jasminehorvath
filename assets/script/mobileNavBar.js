@@ -33,7 +33,7 @@ const observer = new IntersectionObserver(([entry]) => {
 
     }
 }, {
-    threshold: 0.96
+    threshold: 0.7
 });
 
 sections.forEach(section => {

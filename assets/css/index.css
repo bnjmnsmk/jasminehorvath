@@ -31,8 +31,6 @@ h3,h4 {
   height: 100vh;
   overflow: hidden;
 }
-
-
 .landingPage video {
   position: absolute;
   width: 100%;
@@ -41,6 +39,7 @@ h3,h4 {
   object-position: center 75%;
   z-index: -1;
 }
+
 
 .sidebar .text{
   display: grid;
@@ -252,9 +251,27 @@ h3,h4 {
 }
 
 
+.desktopVideo {
+    display: block;
+}
+
+.mobileVideo {
+    display: none;
+}
+
 
 @media screen and (max-width: 768px){
   
+
+  .landingPage video {
+        object-position: center center;
+        /* or experiment with:
+           center 60%
+           center 50%
+           center top
+        */
+  }
+
   .Page{
     z-index: 0;
     margin: 0;
@@ -432,4 +449,15 @@ h3,h4 {
   padding: 0px;
   width: 250px;
 }
+.desktopVideo {
+    display: none;
 }
+
+.mobileVideo {
+    display: block;
+}
+.effect {
+  filter: url(#glass-distortion);
+}
+}
+
