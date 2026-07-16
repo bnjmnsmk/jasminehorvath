@@ -18,6 +18,9 @@ body{
     font-family: "Century Gothic";
     letter-spacing: 3px
 }
+p{
+  text-align: justify
+}
 body::-webkit-scrollbar{
     display: none;
 }

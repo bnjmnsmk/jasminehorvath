@@ -17,6 +17,9 @@ body::-webkit-scrollbar{
     display: none;
 }
 
+p{
+  text-align: justify
+}
 h3,h4 {
   writing-mode:sideways-lr;
   margin: 0;
@@ -61,6 +64,7 @@ h3,h4 {
     background-color: #D1F09F;
 }
 .small{
+  text-align: start;
     font-size: .7rem;
 }
 .bold{

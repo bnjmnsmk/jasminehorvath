@@ -45,3 +45,9 @@ sections.forEach(section => {
 navBar.addEventListener("click", () => {
     navBar.classList.toggle("open");
 });
+
+document.addEventListener("click", (event) => {
+    if (!navBar.contains(event.target)) {
+        navBar.classList.remove("open");
+    }
+});

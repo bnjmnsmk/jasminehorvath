@@ -160,3 +160,20 @@ function handleScreenChange(e) {
 
 // Run once on page load
 handleScreenChange(mediaQuery)
+
+
+// For waking up
+async function loadProjectData(){
+
+    const params = new URLSearchParams(window.location.search);
+    const title = params.get("title");
+    console.log(title)
+
+    fetch("https://jasminehorvath-backendapi.onrender.com/archive")
+        .then(res => res.json())
+        .then(projects =>{
+            document.dispatchEvent(new Event("dataLoaded"));
+          })
+}
+
+loadProjectData()
