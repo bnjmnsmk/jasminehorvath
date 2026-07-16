@@ -344,7 +344,7 @@ h3,h4 {
   grid-column: 1;
   position: absolute;
   inset: 0;
-  padding: 0 10px 0 10px;
+  padding: 0 20px 0 20px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -354,7 +354,7 @@ h3,h4 {
 
 /* portFolioItemInitial */
 .portfolioItem.hovered .portfolioItemInitial {
-  padding: 20px 10px 0 10px;
+  padding: 20px 20px 0 20px;
   align-items: start;
 }
 .portfolioItemTitle{
