@@ -37,3 +37,76 @@ sidebarHoverAsElement.addEventListener("mouseleave", () => {
     el.style.opacity = "1"
   })
 })
+
+const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+
+
+if (!mediaQuery.matches){
+  const portfolioItemsAsElement = document.querySelectorAll(".portfolioItem");
+
+  portfolioItemsAsElement.forEach(portfolioItem => {
+
+    const effect = portfolioItem.querySelector(".effect")
+    const portfolioItemInitial = portfolioItem.querySelector(".portfolioItemInitial")
+    const portfolioItemTitle = portfolioItem.querySelector(".portfolioItemTitle")
+    const portfolioItemTag = portfolioItem.querySelector(".portfolioItemTag")
+    const portfolioItemHover = portfolioItem.querySelector(".portfolioItemHover")
+    const hoverPic = portfolioItem.querySelector(".hoverPic")
+
+    portfolioItem.addEventListener("mouseenter", ()=>{
+      portfolioItem.style.width = "400px";
+
+      effect.style.backdropFilter = "blur(10px)";
+      effect.style.transition = "backdrop-filter 0s ease";
+
+      portfolioItemTitle.style.opacity = "0";
+      portfolioItemTitle.style.transition = "all .2s ease";
+
+      portfolioItemTag?.style.setProperty("opacity", "1");
+      portfolioItemTag?.style.setProperty("scale", "1.5");
+
+      portfolioItemHover.style.opacity = "1";
+      portfolioItemHover.style.scale = "1";
+      portfolioItemHover.style.transition = "opacity 1.5s ease, scale .7s ease";
+
+      hoverPic.style.scale = "1";
+      hoverPic.style.display = "block";
+    })
+
+    portfolioItem.addEventListener("mouseleave", ()=>{
+      portfolioItem.style.width = "150px";
+
+      effect.style.backdropFilter = "blur(2px)";
+      effect.style.transition = "backdrop-filter 0s ease";
+
+      portfolioItemTitle.style.opacity = "1";
+      portfolioItemTitle.style.transition = "all 1s ease"
+
+      portfolioItemTag?.style.setProperty("opacity", "1");
+      portfolioItemTag?.style.setProperty("scale", "1");
+
+      portfolioItemHover.style.opacity = "0";
+      portfolioItemHover.style.scale = "0";
+      portfolioItemHover.style.transition = "opacity 1.5s ease, scale .7s ease"; 
+      
+      hoverPic.style.scale = "0";
+      hoverPic.style.display = "block"; 
+  })
+})
+}
+else{
+  const portfolioItemsAsElement = document.querySelectorAll(".portfolioItem");
+
+  portfolioItemsAsElement.forEach(portfolioItem => {
+    portfolioItem.addEventListener("click", () => {
+      portfolioItemsAsElement.forEach(item => {
+        if (item !== portfolioItem) {
+          item.classList.remove("hovered");
+        }
+      });
+
+      portfolioItem.classList.toggle("hovered");
+    });
+  });
+}

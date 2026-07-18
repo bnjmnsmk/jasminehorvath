@@ -3,19 +3,19 @@ const navBar = document.querySelector(".mobileNavBar");
 
 const sections = [
     {
-        element: document.querySelector(".landingPage"),
+        element: document?.querySelector(".landingPage"),
         text: "Main"
     },
     {
-        element: document.querySelector(".quote"),
+        element: document?.querySelector(".quote"),
         text: "Main"
     },
     {
-        element: document.querySelector(".portfolioItems"),
+        element: document?.querySelector(".portfolioItems"),
         text: "Portfolio"
     },
     {
-        element: document.querySelector(".contact"),
+        element: document?.querySelector(".contact"),
         text: "Contact"
     }
 ];
@@ -36,10 +36,12 @@ const observer = new IntersectionObserver(([entry]) => {
     threshold: 0.7
 });
 
-sections.forEach(section => {
-    section.element.dataset.nav = section.text;
-    observer.observe(section.element);
-});
+sections
+    .filter(section => section.element)
+    .forEach(section => {
+        section.element.dataset.nav = section.text;
+        observer.observe(section.element);
+    });
 
 
 navBar.addEventListener("click", () => {

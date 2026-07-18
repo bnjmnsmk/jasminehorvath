@@ -3,9 +3,18 @@
   src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
 }
 
+.mobile{
+  display: none;
+}
+
+
+
 /* testing */
- 
+
 body{
+  margin: 0;
+}
+.Page{
     margin: 0;
     padding: 0;
     max-height: 600vh;
@@ -31,7 +40,7 @@ h3,h4 {
   font-size: .8rem;
   user-select: none;
 }
-.main{
+.mainArchive{
   display: flex; 
   background: #E7E7E7;
   flex-direction: column;
@@ -47,6 +56,8 @@ h3,h4 {
 
 .intro p{
   font-size: 2rem;
+  margin: 0;
+  padding: 20px 60px 20px 60px;
 }
 
 .tags{
@@ -130,11 +141,7 @@ hr{
   row-gap: 40px;
 }
 
-.updatedAt{
-  align-self: center;
-  justify-self: center;
-  padding: 50px;
-}
+
 
 
 
@@ -167,7 +174,7 @@ hr{
 }
 
 .sidebarElement{
-  z-index: 1;
+  z-index: 6;
   font-size: 1.5rem;
   letter-spacing: 40px;
   align-self: center;
@@ -215,3 +222,129 @@ hr{
   letter-spacing: 30px;
 }
 /* Fixed sidebar properties */
+
+
+@media screen and (max-width: 768px){
+  
+
+
+  .sidebarWrap{
+    display: none;
+  }
+  .sidebar{
+    display: none;
+  }
+  .sidebarHover{
+    display: none;
+  }
+
+
+  .intro p{
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+  }
+  
+  .divider{
+    display: none;
+  }
+  .tagResultsCounter{
+    font-size: .8rem;
+  }
+
+  .tagsWrapper{
+    position: relative;
+    background-color: #B0B0B0;
+    margin: 20px;
+    border-radius: 50px
+  }
+  .mobile{
+    display: block;
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 1rem;
+  }
+  .X{
+    display: none;
+    font-size: 1rem;
+    position: absolute;
+    top: 0;
+    right: 20px;
+  }
+  .X.active{
+    display: inline;
+  }
+
+
+
+  .tags.active{
+    display: grid;
+  }
+  .tags{
+    padding: 20px 10px 20px 10px;
+    /* background-color: #595959; */
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    justify-content: space-evenly;
+
+  }
+  .tagName.active {
+    width: 139px;
+    text-align: center;
+    font-size: .55rem;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+    border-radius: 50px;
+    padding: 9px 6px; /* taller vertically */
+  }
+
+  dock-card-tag{
+    scale: 1;
+    height: 40px;
+    width: 160px;
+  }
+  .tagName{
+    font-size: .65rem;
+  }
+  .clearButton.mobile{
+    color: black;
+    display: none;
+  }
+  .clearButton.mobile.active{
+    display: block;
+  }
+
+  .wrapper{
+    padding: 0;
+  }
+
+
+  .archive{
+    padding-bottom: 50px;
+  }
+  .archiveContainer{
+    grid-template-columns: 1fr;
+  }
+
+  .hr{
+    padding: 0 20px 0 10px
+  }
+  .year{
+    padding-left:  20px;
+  }
+  .year h2{
+    font-size: 1rem;
+  }
+
+  .tagResultsCounter.mobile{
+    /* display: none */
+    text-align: center;
+    width: 100%;
+  }
+  /* .tagResultsCounter.mobile.active{
+    display: inline;
+  } */
+  
+}

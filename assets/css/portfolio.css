@@ -3,7 +3,11 @@
   src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
 }
 
+
 body{
+  margin: 0;
+}
+.Page{
     margin: 0;
     padding: 0;
     height: 200vh;
@@ -57,13 +61,17 @@ p {
     0 6px 6px #00000033,
     0 0 20px #0000001a;
 }
-.portfolioItem:hover{
+
+/* portfolioItem */
+/* .portfolioItem:hover{
   width: 400px;
-}
-.portfolioItem:hover .effect{
+} */
+
+/* effect */
+/* .portfolioItem:hover .effect{
   backdrop-filter: blur(10px);
   transition: backdrop-filter 0s ease;
-}
+} */
 .portfolioItem>div {
   border-radius: 2rem;
 }
@@ -71,7 +79,6 @@ p {
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: 1fr;
-  /* border: greenyellow 1px solid; */
   border-radius: 0;
   height: inherit;
 }
@@ -91,15 +98,6 @@ p {
   padding-top: 30px;
   font-size: 1.7rem;
 }
-.portfolioItemTag{
-  padding-bottom: 30px;
-  margin: 0;
-  font-size: 1rem;
-  color: #D1F09F;
-  font-size: .6rem;
-  opacity: 1;
-  transition: all .7s;
-}
 .portfolioItemInitial.SHOWREEL{
   justify-content: center;
   color: #D1F09F;
@@ -113,52 +111,76 @@ p {
 .portfolioItemTitle{
   transition: all 1s ease;
 }
-.portfolioItem:hover .portfolioItemTitle{
+
+/* portfolioTitle */
+/* .portfolioItem:hover .portfolioItemTitle{
   opacity: 0;
   transition: all .2s ease;
-}
-.portfolioItem:hover .portfolioItemTag{
+} */
+
+/* portfolioItemTag */
+/* .portfolioItem:hover .portfolioItemTag{
   opacity: 1;
   scale: 1.5;
-}
+} */
 .portfolioItemHover{
   z-index: 2;
   display: flex;
   flex-direction: column;
   grid-row: 1;
   grid-column: 1;
-
   height: inherit;
-
   position: absolute;
   inset: 0;
-
   align-items: center;
   justify-content: start;
-
   padding-top: 30px;
-
   gap: 40px;
-
   transition: opacity .4s ease, scale .7s ease;
   opacity: 0;
   scale: .3;
 
 }
-.portfolioItem:hover .portfolioItemHover{
+/* portfolioItemHover */
+/* .portfolioItem:hover .portfolioItemHover{
   opacity: 1;
   scale: 1;
   transition: opacity 1.5s ease, scale .7s ease;
-}
+} */
 .portfolioItemHover h4{
   writing-mode: horizontal-tb;
-  font-size: 1.5rem;
+  font-size: 1.5rem
 }
 
 .hoverPic{
-  /* border: green 1px solid; */
   width: 300px;
   border-radius: 2rem;
+}
+
+.portfolioItems h3,h4 {
+  writing-mode:sideways-lr;
+  margin: 0;
+  white-space: nowrap;
+}
+.portfolioItems h5 {
+  margin: 0;
+}
+.portfolioItemTag{
+  padding-bottom: 30px;
+  margin: 0;
+  font-size: 1rem;
+  color: #D1F09F;
+  font-size: .6rem;
+  opacity: 1;
+  transition: all .7s;
+}
+.portfolioItems p {
+  font-size: 1rem;
+  text-align: center;
+  margin: 0;
+
+  padding: 0px 10px 0px 10px;
+  width: 350px;
 }
 
 
@@ -210,6 +232,29 @@ p {
 
 
 
+
+@media screen and (max-width: 768px){
+  .Page{
+    z-index: 0;
+    margin: 0;
+    padding: 0;
+    height: 200vh;
+    width: 100%;
+    overflow-x: hidden;
+    display: grid;
+    grid-template-columns: 100vw;
+    grid-template-rows: repeat(2, 1fr);
+    font-family: "Century Gothic";
+    letter-spacing: 3px
+  }
+  
+  .sidebar{
+    display: none;
+  }
+  .sidebarHover{
+    display: none;
+  }
+}
 
 
 

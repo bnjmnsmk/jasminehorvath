@@ -61,6 +61,15 @@ class ArchiveElement extends HTMLElement {
       a:hover{
 
       }
+
+
+      @media screen and (max-width: 768px){
+        .archiveElement{
+        width: 300px;
+        height: 187px;
+        font-size: .9rem;
+
+      }
     </style>
 
     `

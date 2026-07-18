@@ -69,12 +69,20 @@ function updatetagResultsCounter(init=false){
             elementCounter++;
     })
     const elementCounterWidget = document.querySelector(".tagResultsCounter")
-    if (init)
-        elementCounterWidget.textContent = `Use tags to filter projects // 26 results`
+    const elementCounterWidget_Mobile = document.querySelector(".tagResultsCounter.mobile")
+    if (init){
+        elementCounterWidget.textContent = `Use tags to filter projects // 26 results`;
+        elementCounterWidget_Mobile.textContent = `// 26 results`;
+        
+    }
+        
     else{
         elementCounterWidget.textContent = elementCounter >= 10 
             ? `Use tags to filter projects // ${elementCounter} results`
             : `Use tags to filter projects // 0${elementCounter} results`
+        elementCounterWidget_Mobile.textContent = elementCounter >= 10
+            ? `// ${elementCounter} results`
+            : `// 0${elementCounter} results`
     }
 }
 
@@ -138,7 +146,7 @@ function clearButton_Click(tags){
 }
 
 const contact = new gridField({row: 2, column: 1, columnSpan: 2, classname: "contact"});
-const main = new gridField({row : 1, column : 1, columnSpan : 2, classname : "main", })
+const main = new gridField({row : 1, column : 1, columnSpan : 2, classname : "mainArchive", })
 
 const sideBar = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 2, classname : "sidebar"});
 
@@ -181,6 +189,7 @@ const tagNames = ["VFX","3D","Concept design","Game design",
                  "Videography","Postproduction","Webdesign","Creative writing","Editorial design",
                  "Motion design","Digital Art","Animation","Character design","Enviroment design",
                  "Textile design","Jewellery","AI","Mixed media","Fashion"];
+
 const tagContainer = document.querySelector(".tags");
 dynamicGeneration_dockCardTags(tagNames, tagContainer);
 
@@ -221,9 +230,29 @@ async function getArchiveData() {
     updatetagResultsCounter(true)
     document.dispatchEvent(new Event("dataLoaded"));
 
-}
+} 
 document.addEventListener("dataLoaded", ()=>{
     console.log("docs Loaded")
 })
 getArchiveData();
+
+const mobileClearButton = document.querySelector(".clearButton.mobile")
+assignEvents_clearButton_Click(mobileClearButton, clearButton_Click, tags)
+
+
+const xBtn = document.querySelector(".X")
+const tagBtn = document.querySelector(".tagBtn");
+tagBtn.addEventListener("click", () => {
+    const tags = document.querySelector(".tags");
+    tags.classList.add("active");
+    mobileClearButton.classList.add("active");
+    xBtn.classList.add("active");
+
+})
+xBtn.addEventListener("click", () => {
+    const tags = document.querySelector(".tags");
+    tags.classList.remove("active");
+    mobileClearButton.classList.remove("active");
+    xBtn.classList.remove("active");
+})
 
