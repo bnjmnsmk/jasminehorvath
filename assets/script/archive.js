@@ -249,6 +249,15 @@ tagBtn.addEventListener("click", () => {
     xBtn.classList.add("active");
 
 })
+
+const tagasCounterWidget_Mobile = document.querySelector('.tagResultsCounter.mobile');
+tagasCounterWidget_Mobile.addEventListener("click", () => {
+    const tags = document.querySelector(".tags");
+    tags.classList.add("active");
+    mobileClearButton.classList.add("active");
+    xBtn.classList.add("active");
+})
+
 xBtn.addEventListener("click", () => {
     const tags = document.querySelector(".tags");
     tags.classList.remove("active");

@@ -43,6 +43,7 @@ h3,h4 {
 .mainArchive{
   display: flex; 
   background: #E7E7E7;
+  position: relative;
   flex-direction: column;
   /* align-items: center; */
 
@@ -73,7 +74,10 @@ h3,h4 {
   
 }
 
-.shine,.text,.effect,.tint{
+dock-card-tag .shine,
+dock-card-tag .text,
+dock-card-tag .effect,
+dock-card-tag .tint{
   border-radius: 50px;
 }
 dock-card-tag{
@@ -347,5 +351,23 @@ hr{
   /* .tagResultsCounter.mobile.active{
     display: inline;
   } */
-  
+ 
+  .archiveObserverStart{
+    display: block;
+    margin-top: auto;
+    height: 500px;
+    position: absolute;
+    top: 0;
+    z-index: -1;
+    /* border: 2px red solid; */
+  }
+  .archiveObserverEnd{
+    display: block;
+    margin-top: auto;
+    height: 500px;
+    position: absolute;
+    bottom: 0;
+    /* border: 2px red solid; */
+    z-index: -1;
+  }
 }

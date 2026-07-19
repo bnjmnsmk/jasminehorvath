@@ -17,6 +17,14 @@ const sections = [
     {
         element: document?.querySelector(".contact"),
         text: "Contact"
+    },
+    {
+        element: document?.querySelector(".archiveObserverStart"),
+        text: "Archive"
+    },
+    {
+        element: document?.querySelector(".archiveObserverEnd"),
+        text: "Archive"
     }
 ];
 
