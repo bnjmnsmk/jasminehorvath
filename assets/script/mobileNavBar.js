@@ -32,7 +32,7 @@ const observer = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) {
 
         navText.textContent = entry.target.dataset.nav;
-
+        
         if (entry.target.classList.contains("landingPage")) {
             navBar.style.opacity = "0";
         } else {

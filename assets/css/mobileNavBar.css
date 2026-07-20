@@ -14,7 +14,9 @@
     height: 50px;
     z-index: 100;
     transition: opacity 0.5s ease, height 0.3s ease;
-
+    }
+    .mobileNavBar.index{
+        opacity: 0;
     }
     .mobileNavBar.open {
         height: 250px;
@@ -57,7 +59,7 @@
         opacity: 1;
 
     }
-    .mobileMenu .divider {
+    .mobileMenu .dividerMobile {
         height: 2px;
         width: 100%;
         background: black;
