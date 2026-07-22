@@ -2,8 +2,10 @@
   font-family: "Century Gothic";
   src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
 }
-
 body{
+  margin: 0;
+}
+.Page{
     margin: 0;
     padding: 0;
     max-height: 600vh;
@@ -11,7 +13,10 @@ body{
     grid-template-columns: 50px 1fr;
     grid-template-rows: auto 100vh;   
     font-family: "Century Gothic";
-    letter-spacing: 3px
+    letter-spacing: 3px;
+
+    width: 100%;
+    overflow-x: hidden;
 }
 body::-webkit-scrollbar{
     display: none;
@@ -32,7 +37,7 @@ h3,h4 {
     /* align-items: center; */
     justify-content: center;
 }
-.text{
+.mainText{
     margin: 100px 0 100px 0;
     background-color: #E7E7E7;
     display: flex;
@@ -147,3 +152,74 @@ h3,h4 {
   letter-spacing: 40px;
 }
 /* Fixed sidebar properties */
+
+@media screen and (max-width: 768px){
+  .sidebarWrap{
+    display: none;
+  }
+  .sidebar{
+    display: none;
+  }
+  .sidebarHover{
+    display: none;
+  }
+
+
+
+  .main{
+    background: #E7E7E7;
+    position: relative;
+  }
+
+  .mainText{
+    margin: 60px 0 0 0;
+    width: 100%;
+  }
+  .title{
+    width: 100%;
+}
+.title h1{
+    margin: 0;
+    font-size: 3rem;
+}
+.title h2{
+    margin: 0;
+    font-size: .5rem;
+}
+
+.description{
+    display: flex;
+    width: 90%;
+    margin: 0;
+}
+.description p{
+    margin: 70px 0 50px 0;
+    font-size: .8rem;
+}
+
+.highlight{
+    background-color: #D1F09F;
+}
+.small{
+  text-align: start;
+    font-size: .6rem;
+    letter-spacing: 1px;
+}
+.bold{
+    font-weight: bold;
+}
+  .prismModelObserverStart{
+    display: block;
+    margin-top: auto;
+    height: 500px;
+    width: 1px;
+    position: absolute;
+    top: 0;
+  }
+  .prismModelObserverEnd {
+    position: absolute;
+    bottom: 0;
+    height: 500px;
+    width: 1px;
+}
+}

@@ -25,7 +25,16 @@ const sections = [
     {
         element: document?.querySelector(".archiveObserverEnd"),
         text: "Archive"
+    },
+    {
+        element: document?.querySelector(".prismModelObserverStart"),
+        text: "PRISM Model"
+    },
+    {
+        element: document?.querySelector(".prismModelObserverEnd"),
+        text: "PRISM Model"
     }
+
 ];
 
 const observer = new IntersectionObserver(([entry]) => {
