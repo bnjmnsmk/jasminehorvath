@@ -1,9 +1,14 @@
+@font-face {
+  font-family: "Century Gothic";
+  src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
+}
 
 .mobileNavBar{
     display: none;
 }
 @media screen and (max-width: 768px){
     .mobileNavBar{
+    font-family: "Century Gothic";
     border-radius: 0;
     opacity: 1;
     display: flex;

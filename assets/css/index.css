@@ -7,6 +7,7 @@
   src: url(/assets/fonts/SloopScriptTwoRegular/SloopScriptTwoRegular.ttf);
 }
 body{
+    background-color: #DDDCDC;
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -289,12 +290,13 @@ h3,h4 {
     z-index: 0;
     margin: 0;
     padding: 0;
-    height: 500vh;
+    height: auto;
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: visible;
     display: grid;
     grid-template-columns: 100vw;
-    grid-template-rows: repeat(4, 1fr);
+    grid-template-rows: repeat(5, auto);
+    row-gap: 90px;
     font-family: "Century Gothic";
     letter-spacing: 3px
   }

@@ -18,6 +18,7 @@ body{
     grid-template-rows: auto 100vh;   
     font-family: "Century Gothic";
     letter-spacing: 3px;
+
 }
 body::-webkit-scrollbar{
     display: none;

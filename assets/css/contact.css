@@ -4,7 +4,7 @@
     grid-template-columns: 1fr 2fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
     height: 100vh;
-    background-image: url("/assets/pictures/contact.jpg");
+    background-image: url("/backgroundMedia/contact_big.jpg");
     background-size: cover;
 }
 
