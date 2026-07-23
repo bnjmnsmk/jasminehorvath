@@ -2,6 +2,10 @@
   font-family: "Century Gothic";
   src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
 }
+@font-face {
+  font-family: "Fancy init?";
+  src: url(/assets/fonts/SloopScriptTwoRegular/SloopScriptTwoRegular.ttf);
+}
 body{
     margin: 0;
     display: flex;
@@ -10,11 +14,11 @@ body{
 .Page{
     margin: 0;
     padding: 0;
-    height: 400vh;
+    height: 500vh;
     width: 100%;
     display: grid;
     grid-template-columns: 50px 1fr;
-    grid-template-rows: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
     font-family: "Century Gothic";
     letter-spacing: 3px
 }
@@ -46,8 +50,8 @@ h3,h4 {
 
 .sidebar .text{
   display: grid;
-  height: 400vh;
-  grid-template-rows: repeat(4, 1fr);
+  height: 500vh;
+  grid-template-rows: repeat(5, 1fr);
   /* border: 3px red solid; */
   align-items: center;
 }
@@ -282,7 +286,7 @@ h3,h4 {
     z-index: 0;
     margin: 0;
     padding: 0;
-    height: 400vh;
+    height: 500vh;
     width: 100%;
     overflow-x: hidden;
     display: grid;

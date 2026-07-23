@@ -2,6 +2,10 @@
   font-family: "Century Gothic";
   src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
 }
+@font-face {
+  font-family: "Fancy init?";
+  src: url(/assets/fonts/SloopScriptTwoRegular/SloopScriptTwoRegular.ttf);
+}
 
 body{
     margin: 0;

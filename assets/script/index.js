@@ -3,19 +3,21 @@ import { UpdateOpacity } from "./Animations/sidebarAnimation.js";
 
 // const wakeywakey = await fetch("https://jasminehorvath-backendapi.onrender.com/archive");
 
-const contact = new gridField({row: 4, column: 1, columnSpan: 2, classname: "contact"});
+const contact = new gridField({row: 5, column: 1, columnSpan: 2, classname: "contact"});
 
 const landingPage = new gridField({row : 1, column : 1 , columnSpan : 2, classname : "landingPage"})
 
 const quote = new gridField({row: 2, column: 1, columnSpan: 2, classname: "quote"});
 
-const sideBar = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 4, classname : "sidebar"})
+const sideBar = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 5, classname : "sidebar"})
 
 const sidebarMain = new gridField({row : 2, column : 1, classname : "sidebarMain"});
 
 const sidebarPortfolio = new gridField({row : 3, column : 1, classname : "sidebarPortfolio"});
 
-const sidebarContact = new gridField({row : 4, column : 1, classname : "sidebarContact"});
+const sidebarAbout = new gridField({row : 4, column : 1, classname : "sidebarAbout"});
+
+const sidebarContact = new gridField({row : 5, column : 1, classname : "sidebarContact"});
 
 const portfolioItems = new gridField({row : 3, column : 1, columnSpan : 2, classname : "portfolioItems"});
 
