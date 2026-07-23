@@ -3,7 +3,7 @@
   src: url(/assets/fonts/CenturyGothic/centurygothic.ttf);
 }
 @font-face {
-  font-family: "Fancy init?";
+  font-family: "Fancy init";
   src: url(/assets/fonts/SloopScriptTwoRegular/SloopScriptTwoRegular.ttf);
 }
 body{
@@ -12,6 +12,8 @@ body{
     flex-direction: column;
 }
 .Page{
+  position: relative;
+
     margin: 0;
     padding: 0;
     height: 500vh;
@@ -66,7 +68,7 @@ h3,h4 {
   align-items: center;
   gap: 40px;
   font-size: .5rem;
-  z-index: 1;
+  z-index: 2;
   position: sticky;
   top : 0;
   width: 150px;
@@ -84,6 +86,7 @@ h3,h4 {
   transition: width 1s ease, opacity 1s ease;
   /* will-change: opacity, filter; */
   overflow: hidden;
+  z-index: 1;
 }
 .sidebar .shine{
   box-shadow: 

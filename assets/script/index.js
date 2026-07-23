@@ -9,6 +9,8 @@ const landingPage = new gridField({row : 1, column : 1 , columnSpan : 2, classna
 
 const quote = new gridField({row: 2, column: 1, columnSpan: 2, classname: "quote"});
 
+const about = new gridField({row: 4, column: 1, columnSpan: 2, classname: "about"});
+
 const sideBar = new gridField({row : 1, column : 1, columnSpan : 1, rowSpan : 5, classname : "sidebar"})
 
 const sidebarMain = new gridField({row : 2, column : 1, classname : "sidebarMain"});
