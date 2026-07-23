@@ -45,7 +45,7 @@ h3,h4 {
 }
 .mainArchive{
   display: flex; 
-  background: #E7E7E7;
+  background: #DDDCDC;
   position: relative;
   flex-direction: column;
   /* align-items: center; */

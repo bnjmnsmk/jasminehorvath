@@ -40,7 +40,7 @@ h3,h4 {
 }
 .mainText{
     margin: 100px 0 100px 0;
-    background-color: #E7E7E7;
+    background-color: #DDDCDC;
     display: flex;
     align-items: center;
     flex-direction: column;
