@@ -37,7 +37,7 @@
     background: #D1F09F;
     width: fit-content;
     align-self: flex-end;
-    transform: translateX(0px);
+    transform: translateY(-50px);
 }
 .content{
     display: grid;
@@ -68,7 +68,7 @@
     position: absolute;
     width: 500px;
 
-    transform: translate(30vw, -30vh);
+    transform: translate(35vw, -30vh);
     cursor: pointer;
 }
 .CVBtn{
