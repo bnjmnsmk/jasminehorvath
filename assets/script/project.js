@@ -75,7 +75,7 @@ function updateElements(selectedProject){
     }
     
     elements.title.textContent = selectedProject.title
-    elements.year.textContent = selectedProject.year
+    elements.year.textContent = selectedProject.yearString || selectedProject.year
     elements.subTitle.textContent = selectedProject.subTitle
     elements.description.textContent = selectedProject.description
 
