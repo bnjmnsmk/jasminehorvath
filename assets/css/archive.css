@@ -56,12 +56,18 @@ h3,h4 {
   width: 100%;
   align-items: center;
   justify-content: center;
+  height: auto;
 }
 
 .intro p{
+  white-space: pre-wrap; /* keeps line breaks */
+  text-align: start;
   font-size: 2rem;
   margin: 0;
-  padding: 20px 60px 20px 60px;
+  padding: 20px 0px 20px 0px;
+  width: 84dvw;
+  /* border: 1px red solid; */
+  height: 12dvh;
 }
 
 .tags{
@@ -107,7 +113,7 @@ dock-card-tag{
 .divider{
   display: flex;
   justify-content: space-between;
-  padding: 70px 100px 0px 120px;
+  padding: 30px 100px 0px 120px;
 }
 .tagResultsCounter{
   align-self: flex-start;
@@ -246,12 +252,19 @@ hr{
   }
 
 
+  .intro{
+    height: auto;
+    align-items: start;
+    justify-content: start;
+  }
   .intro p{
-    font-size: 1.2rem;
-    text-align: center;
+    font-size: 1rem;
+    text-align: start;
     margin: 0;
     padding: 20px;
     padding-top: 60px;
+    height: 190px;
+    letter-spacing: 1px;
   }
   
   .divider{

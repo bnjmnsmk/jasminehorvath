@@ -58,8 +58,27 @@
         <div class="mainArchive">
 
             <div class="intro">
-                <p>MY PROJECTS ARE A REFLECTION OF MYSELF, MY CURRENT INTERESTS, HYPERFIXATIONS ... LOOKING BACK AT THEM I SEE CLEARLY MY PERSONALITY REFLECTED BACK FROM THEM IN THIS ARCHIVE I STORE EVERY PIECE THAT IS MEANINFUL FOR ME AND IN MY CREATION.</p>
+                <p class="introText"></p>
             </div>
+
+            <script>
+            const text = `MY PROJECTS ARE A REFLECTION OF MYSELF, MY CURRENT INTERESTS, HYPERFIXATIONS ...\nLOOKING BACK AT THEM I SEE CLEARLY MY PERSONALITY REFLECTED BACK FROM THEM\nIN THIS ARCHIVE I STORE EVERY PIECE THAT IS MEANINFUL FOR ME AND IN MY CREATION.`;
+
+            const element = document.querySelector(".introText");
+
+            let i = 0;
+
+            function type() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                setTimeout(type, 40);
+            }
+
+            }
+
+            type();
+            </script>
 
             <div class="divider">
                 <span class="tagResultsCounter"></span>
@@ -74,7 +93,7 @@
             </div>
         
 
-            <div class="archiveObserverStart mobile">asdasdasd</div>
+            <div class="archiveObserverStart mobile"></div>
             <div class="archive">
                 <div class="wrapper">
                     <div class="year">
