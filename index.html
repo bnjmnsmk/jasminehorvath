@@ -23,12 +23,13 @@
         </div>
 
         <div class="mobileMenu">
-            <div class="dividerMobile"></div>
             <a href="index.html">Main</a>
-            <a href="portfolio.html">Portfolio</a>
+            <a onclick="document.querySelector(`.portfolioItems`).scrollIntoView()">Portfolio</a>
             <a href="archive.html">Archive</a>
             <a href="prismModel.html">PRISM Model</a>
-            <a href="">About</a>
+            <a onclick="document.querySelector(`.about`).scrollIntoView()">About</a>
+            <!-- <a href="">Timeline</a> -->
+            <a onclick="document.querySelector(`.contact`).scrollIntoView()">Contact</a>
         </div>
     </dock-card>   
     
@@ -40,13 +41,13 @@
 
     <div class="Page">
         <div class="sidebarHover">
-                <a href="index.html">Main</a>
-                <a href="portfolio.html">Portfolio</a>
-                <a href="archive.html">Archive</a>
-                <a href="prismModel.html">PRISM Model</a>
-                <a href="">About</a>
-                <!-- <a href="">Timeline</a> -->
-                <a href="">Contact</a>
+            <a href="index.html">Main</a>
+            <a onclick="document.querySelector(`.portfolioItems`).scrollIntoView()">Portfolio</a>
+            <a href="archive.html">Archive</a>
+            <a href="prismModel.html">PRISM Model</a>
+            <a onclick="document.querySelector(`.about`).scrollIntoView()">About</a>
+            <!-- <a href="">Timeline</a> -->
+            <a onclick="document.querySelector(`.contact`).scrollIntoView()">Contact</a>
         </div>
         
         <div class="sidebar">    
@@ -81,7 +82,7 @@
             </video>
         </div>
 
-        <div class="portfolioItems">
+        <div class="portfolioItems" id="portfolioItems">
             <dock-card class="portfolioItem">
                 <div class="portfolioItemHover">
                     <h4>

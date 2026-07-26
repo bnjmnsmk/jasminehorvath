@@ -6,6 +6,9 @@
   font-family: "Fancy init";
   src: url(/assets/fonts/SloopScriptTwoRegular/SloopScriptTwoRegular.ttf);
 }
+html {
+  scroll-behavior: smooth;
+}
 body{
     background-color: #DDDCDC;
     margin: 0;
