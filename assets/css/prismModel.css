@@ -39,16 +39,22 @@ h3,h4 {
     /* align-items: center; */
     justify-content: center;
 }
+
 .mainText{
     margin: 100px 0 100px 0;
-    background-color: #DDDCDC;
+    background: url(../../backgroundMedia/prism.png) center/cover no-repeat;
+    background-attachment: fixed;
+    background-size: auto 130%;
     display: flex;
     align-items: center;
     flex-direction: column;
-
-}
-.title{
+    position: relative;
     width: 800px;
+    
+}
+
+.title{
+    align-self: flex-start;
 }
 .title h1{
     margin: 0;
@@ -169,11 +175,15 @@ h3,h4 {
 
 
   .main{
-    background: #E7E7E7;
+    /* background: #E7E7E7; */
+    background: url(../../backgroundMedia/prism.png) center/cover no-repeat;
+    background-attachment: fixed;
+    background-size: auto 130%;
     position: relative;
   }
 
   .mainText{
+    background: none;
     margin: 60px 0 0 0;
     width: 100%;
   }
