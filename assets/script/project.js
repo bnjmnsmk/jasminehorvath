@@ -77,10 +77,13 @@ function updateElements(selectedProject){
     elements.title.textContent = selectedProject.title
     elements.year.textContent = selectedProject.yearString || selectedProject.year
     elements.subTitle.textContent = selectedProject.subTitle
-    elements.description.textContent = selectedProject.description
+    elements.description.innerHTML = selectedProject.description
 
     if (selectedProject.contributor.length === 0){
-        elements.contributors.style.display = "none"
+        if (selectedProject.contributorSpecial != null)
+            elements.contributors.innerHTML = selectedProject.contributorSpecial
+        else
+            elements.contributors.style.display = "none"
     } else{
         elements.contributors.textContent = selectedProject.contributor
     }
@@ -93,6 +96,13 @@ function updateElements(selectedProject){
 
         elements.tags.appendChild(displayTag);
     });
+
+    const media = []
+    selectedProject.fileNames.forEach(filename => {
+        media.push(`archive/${selectedProject.folderName}/${filename}`)
+    })
+
+    loadGallery(media)
 }
 
 function loadGallery(media){
@@ -158,16 +168,16 @@ function loadGallery(media){
 }
 
 const STATICMEDIA = [
-    "archive/csont_es_bor/csont_es_bor_1.mp4"
-    // "archive/reflectorium/reflectorium_1.mp4",
-    // "archive/reflectorium/reflectorium_2.png",
-    // "archive/reflectorium/reflectorium_3.png",
-    // "archive/reflectorium/reflectorium_4_cover.png",
-    // "archive/reflectorium/reflectorium_5.png",
-    // "archive/reflectorium/reflectorium_6.png",
-    // "archive/reflectorium/reflectorium_7.png",
-    // "archive/reflectorium/reflectorium_8.png",
-    // "archive/reflectorium/reflectorium_9.png",
+    "archive/csont_es_bor/csont_es_bor_1.mp4",
+    "archive/reflectorium/reflectorium_1.mp4",
+    "archive/reflectorium/reflectorium_2.png",
+    "archive/reflectorium/reflectorium_3.png",
+    "archive/reflectorium/reflectorium_4_cover.png",
+    "archive/reflectorium/reflectorium_5.png",
+    "archive/reflectorium/reflectorium_6.png",
+    "archive/reflectorium/reflectorium_7.png",
+    "archive/reflectorium/reflectorium_8.png",
+    "archive/reflectorium/reflectorium_9.png",
 ]
 
 const leftButton = document.querySelector(".leftButton")
@@ -202,7 +212,7 @@ thumbnails.addEventListener("scroll", updateButtons);
 
 // updateButtons();
 
-loadGallery(STATICMEDIA);
+// loadGallery(STATICMEDIA);
 loadProjectData();
 
 
