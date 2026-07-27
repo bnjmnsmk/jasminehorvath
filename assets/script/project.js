@@ -71,13 +71,15 @@ function updateElements(selectedProject){
         contributors : document.querySelector(".projectContributors"),
         tags : document.querySelector(".projectTags"),
         description : document.querySelector(".projectDescription"),
+        toolsAndTechniques : document.querySelector('.tnt'),
         
     }
     
     elements.title.textContent = selectedProject.title
     elements.year.textContent = selectedProject.yearString || selectedProject.year
-    elements.subTitle.textContent = selectedProject.subTitle
+    elements.subTitle.innerHTML = selectedProject.subTitle
     elements.description.innerHTML = selectedProject.description
+    elements.toolsAndTechniques.textContent = `${selectedProject.toolsAndTechniques.join(', ')}`
 
     if (selectedProject.contributor.length === 0){
         if (selectedProject.contributorSpecial != null)
@@ -85,7 +87,7 @@ function updateElements(selectedProject){
         else
             elements.contributors.style.display = "none"
     } else{
-        elements.contributors.textContent = `Contributors: ${selectedProject.contributor}`
+        elements.contributors.textContent = `Contributors: ${selectedProject.contributor.join(', ')}`
     }
 
     selectedProject.tags.forEach(tag => {
@@ -101,8 +103,19 @@ function updateElements(selectedProject){
     selectedProject.fileNames.forEach(filename => {
         media.push(`archive/${selectedProject.folderName}/${filename}`)
     })
-
     loadGallery(media)
+
+    const params = new URLSearchParams(window.location.search);
+    const navigateBack = document.querySelector(".navigateBack")
+    if (params.get("from") === 'archive'){
+        navigateBack.textContent = '<< Back to Archive'
+        navigateBack.setAttribute('href', 'archive.html')
+
+    }
+    else{
+        navigateBack.textContent = '<< Back to Portfolio'
+        navigateBack.setAttribute('href', 'index.html#portfolioItems')
+    }
 }
 
 function loadGallery(media){
