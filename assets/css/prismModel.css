@@ -181,7 +181,8 @@ h3,h4 {
 
 .bgPicMobile{
   display: block;
-  height: 100dvh;
+  height: 1000px;
+  transform: translateX(-150px);
   position: fixed;
   z-index: -1;
 }
