@@ -177,7 +177,9 @@ h3,h4 {
   .sidebarHover{
     display: none;
   }
-
+  .sidebarElement{
+    display: none;
+  }
 
 .bgPicMobile{
   display: block;
