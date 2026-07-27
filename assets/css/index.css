@@ -75,7 +75,7 @@ h3,h4 {
   top : 0;
   width: 150px;
   opacity: 0;
-  /* transform: translateX(-100px); */
+  transform: translateX(-100px);
   transition: transform 1s ease, opacity .5s;
 }
 .sidebarHover a{
