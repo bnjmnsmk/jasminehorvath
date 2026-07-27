@@ -5,7 +5,7 @@
     display: flex;
     align-content: space-evenly;
     padding: 0;
-    background-image: url(/assets/pictures/portfolio.png);
+    background-image: url(/backgroundMedia/portfolio_bcg1.png);
     background-size: cover;
     margin: 0;
 }

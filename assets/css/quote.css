@@ -5,7 +5,7 @@ body::-webkit-scrollbar{
 
 .quote{
     position: relative;
-    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
 }
 .quote video {
@@ -13,6 +13,6 @@ body::-webkit-scrollbar{
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 75%;
+  object-position: center 20%;
   z-index: -1;
 }

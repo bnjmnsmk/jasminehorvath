@@ -142,6 +142,7 @@ h3,h4 {
 }
 .sidebarHover a{
   transform: translateY(150px);
+  cursor: pointer;
 }
 .sidebar{
   z-index: 1;
@@ -161,6 +162,11 @@ h3,h4 {
 }
 /* Fixed sidebar properties */
 
+
+.bgPicMobile{
+  display: none;
+}
+
 @media screen and (max-width: 768px){
   .sidebarWrap{
     display: none;
@@ -173,13 +179,20 @@ h3,h4 {
   }
 
 
-
+.bgPicMobile{
+  display: block;
+  height: 100dvh;
+  position: fixed;
+  z-index: -1;
+}
   .main{
     /* background: #E7E7E7; */
-    background: url(../../backgroundMedia/prism.png) center/cover no-repeat;
-    background-attachment: fixed;
-    background-size: auto 130%;
+    /* background: url(../../backgroundMedia/prism.png) center/cover no-repeat; */
+    /* background: #DDDCDC; */
+    /* background-attachment: fixed;
+    background-size: auto 130%; */
     position: relative;
+    background: none;
   }
 
   .mainText{

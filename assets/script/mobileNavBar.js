@@ -33,6 +33,14 @@ const sections = [
     {
         element: document?.querySelector(".prismModelObserverEnd"),
         text: "PRISM Model"
+    },
+    {
+        element: document?.querySelector(".right"),
+        text: "About"
+    },
+    {
+        element: document?.querySelector(".left"),
+        text: "About"
     }
 
 ];

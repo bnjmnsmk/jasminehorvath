@@ -46,7 +46,7 @@
     align-items: center;
     justify-items: center;
 }
-.left{
+.content .left{
     grid-column: 1;
     align-self: self-start;
 }
@@ -143,6 +143,7 @@
 @media screen and (max-width: 768px){
     .about{
     max-height: none;
+    padding-top: 100px;
     height: auto;
     width: 100vw;
     display: grid;
@@ -199,7 +200,7 @@
         font-weight: 500;
 
     }
-    .left{
+    .content.left{
         padding: 0 50px 50px 50px;
         grid-row: 2;
         align-self: center;

@@ -215,9 +215,11 @@ hr{
   opacity: 0;
   transform: translateX(-100px);
   transition: transform 1s ease, opacity .5s;
+
 }
 .sidebarHover a{
   transform: translateY(150px);
+  cursor: pointer;
 }
 .sidebar{
   z-index: 5;
