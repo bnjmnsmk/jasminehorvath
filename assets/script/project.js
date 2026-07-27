@@ -85,7 +85,7 @@ function updateElements(selectedProject){
         else
             elements.contributors.style.display = "none"
     } else{
-        elements.contributors.textContent = selectedProject.contributor
+        elements.contributors.textContent = `Contributors: ${selectedProject.contributor}`
     }
 
     selectedProject.tags.forEach(tag => {

@@ -72,11 +72,13 @@ h3,h4 {
 
 .thumbnails{
   display: flex;
+  padding: 20px 0px;
   align-items: center;
   gap: 20px;
   /* border: 3px solid rosybrown; */
-  height: 15vh;
+  height: auto;
   overflow-x: scroll; 
+  overflow-y: hidden;
   position: relative;
 }
 .thumbnails::-webkit-scrollbar{
@@ -84,9 +86,10 @@ h3,h4 {
 }
 .thumbnails img,
 .thumbnails video {
-  /* height: 10vh; */
-  width: 16vh;
+  width: 160px;
+  height: 90px;
   object-fit: cover;
+  flex: 0 0 auto; 
   cursor: pointer;
 }
 
@@ -129,7 +132,20 @@ h3,h4 {
     padding: 50px;
 }
 
+.projectYear{
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+.projectSubtitle{
+  font-weight: 100;
+  font-size: 1.2rem;
+  padding: 30px 0;
+}
+.projectContributors{
+  letter-spacing: 2px;
+}
 .projectTags{
+  letter-spacing: 1px;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
