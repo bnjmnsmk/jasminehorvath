@@ -177,7 +177,9 @@ h3,h4 {
   .sidebarHover{
     display: none;
   }
-
+  .sidebarElement{
+    display: none;
+  }
 
 .bgPicMobile{
   display: block;
@@ -211,7 +213,10 @@ h3,h4 {
 .title h2{
     margin: 0;
     font-size: .5rem;
-}
+    letter-spacing: 1px;
+    padding-left: 3px;
+  }
+
 
 .description{
     display: flex;

@@ -57,27 +57,43 @@ html {
 @media screen and (max-width: 768px){
 
     .contact{
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 50px;
+        display: grid;
+        grid-template-rows: repeat(4, 1fr);
+        grid-template-columns: 100dvw;
+        letter-spacing: 1px;
+        background-size: cover ;
+        background-position: 68% 10%;
+        
 
     }
     .links{
+        grid-row: 3;
+        grid-column: 1;
         transform: translateX(0px);
         margin: 0;
         flex-direction: column;
         text-align: center;
-        font-size: .5rem;
     }
 
+    .collabText{
+        grid-row: 1;
+        grid-column: 1;
+        transform: translateY(70px);
+    }
+    .location{
+        grid-row: 4;
+        grid-column: 1;
+    }
     .contact p{
         display: flex;
         margin: 0;
         text-align: center;
-        padding: 0px 30px 0px 30px;
+        padding: 0px 0px 0px 0px;
         width: auto; 
+        font-size: .8rem;
+    }
+    .contact a{
+        font-size: .8rem;
     }
 
 }

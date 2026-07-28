@@ -186,8 +186,8 @@ sidebarHoverAsElement.addEventListener("mouseleave", () => {
 const tagNames = ["VFX","3D","Concept design","Game design",
                  "Sound design","Projection mapping","Light art",
                  "VJ","Installation","Performance","Photography",
-                 "Videography","Postproduction","Webdesign","Creative writing","Editorial design",
-                 "Motion design","Digital Art","Animation","Character design","Enviroment design",
+                 "Videography","Post production","Web design","Creative writing","Editorial design",
+                 "Motion design","Digital art","Animation","Character design","Environment design",
                  "Textile design","Jewellery","AI","Mixed media","Fashion"];
 
 const tagContainer = document.querySelector(".tags");

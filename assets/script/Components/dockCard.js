@@ -43,7 +43,7 @@ class ArchiveElement extends HTMLElement {
     const title = this.getAttribute("data-title")
 
     this.innerHTML = `
-    <a href="project.html?title=${title}">
+    <a href="project.html?title=${title}&from=archive">
       <div class="archiveElement">${title}</div>
     </a>
 
