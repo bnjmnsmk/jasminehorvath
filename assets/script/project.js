@@ -150,7 +150,7 @@ function loadGallery(media){
         const image = document.createElement("img")
         const video = document.createElement("video")
 
-        if (filename.includes(".mp4")){
+        if (filename.includes(".mp4") || filename.includes(".mov")){
             video.setAttribute("src", filename)
             thumbnails.appendChild(video);
 
