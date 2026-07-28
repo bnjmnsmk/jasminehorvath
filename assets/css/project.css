@@ -173,6 +173,9 @@ h3,h4 {
 .projectDescription{
   font-size: 1.2rem;
 }
+.bold{
+  font-weight: 600;
+}
 
 
 
