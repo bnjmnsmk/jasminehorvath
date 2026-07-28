@@ -161,6 +161,9 @@ function loadGallery(media){
                 thumbnails.querySelectorAll("img").forEach(img =>{img.classList.remove("active")})
                 thumbnails.querySelectorAll("video").forEach(vid =>{vid.classList.remove("active")})
                 video.classList.add("active")
+                
+                activeVideo.pause()
+                
                 activeVideo.setAttribute("src", filename)
                 activeVideo.style.display = "block"
                 activeImg.style.display = "none"
@@ -178,6 +181,9 @@ function loadGallery(media){
                 thumbnails.querySelectorAll("img").forEach(img =>{img.classList.remove("active")})
                 thumbnails.querySelectorAll("video").forEach(vid =>{vid.classList.remove("active")})
                 image.classList.add("active")
+
+                activeVideo.pause()
+                
                 activeImg.setAttribute("src", filename)
                 activeImg.style.display = "block"
                 activeVideo.style.display = "none"

@@ -226,6 +226,7 @@ function dynamicGeneration_archiveElements(data){
 async function getArchiveData() {
     const res = await fetch("https://jasminehorvath-backendapi.onrender.com/archive");
     const data = await res.json();
+    data.sort((a, b) => a.importance - b.importance);
     dynamicGeneration_archiveElements(data);
     updatetagResultsCounter(true)
     document.dispatchEvent(new Event("dataLoaded"));
