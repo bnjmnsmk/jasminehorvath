@@ -41,25 +41,50 @@ class ArchiveElement extends HTMLElement {
   connectedCallback(){
     const year = this.getAttribute("data-year")
     const title = this.getAttribute("data-title")
+    const coverPicURL = this.getAttribute("data-coverPicURL")
 
     this.innerHTML = `
     <a href="project.html?title=${title}&from=archive">
-      <div class="archiveElement">${title}</div>
+      <span class="innterText">${title}</span>
+      <div class="archiveElement" title="${title}"></div>
     </a>
 
+    
     <style>
-      .archiveElement{
+
+
+      .innterText{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        color: black;
         font-size: 1.3rem;
+      }
+      .archiveElement[title="${title}"]{
         display: flex;
         align-items: center;
         justify-content: center;
         border-radius: 40px;
-        background-color: #B0B0B0;
         width: 400px;
         height: 250px;
+        background-image: url(${coverPicURL});
+        background-size: cover ;
+        transition: all 0.5s ease;
       }
-      a:hover{
-
+  
+      archive-element{
+        position: relative;
+        background-color: #B0B0B0;
+        border-radius: 40px;
+        
+      }
+      archive-element:hover .archiveElement{
+        opacity: .1;
+      }
+      archive-element:hover span{
+        opacity: 1;
       }
 
 
@@ -67,7 +92,10 @@ class ArchiveElement extends HTMLElement {
         .archiveElement{
         width: 300px;
         height: 187px;
-        font-size: .9rem;
+        
+        .innerText{
+          font-size: .9rem;
+        }
 
       }
     </style>

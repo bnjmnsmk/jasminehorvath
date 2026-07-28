@@ -205,21 +205,21 @@ function dynamicGeneration_archiveElements(data){
 
     data.forEach(project => {
         const archiveContainer = document.querySelector(`.wrapper [data-year="${project.year}"]`);
-        // console.log(project.year, archiveContainer)
+        
         const archiveElement = document.createElement("archive-element");
         archiveElement.setAttribute("data-year", project.year);
         archiveElement.setAttribute("data-title", project.title);
         archiveElement.setAttribute("data-tags", project.tags)
 
-        // console.log(project.title, project.year, archiveElement.getAttribute("data-tags").split(","));
-        archiveContainer.appendChild(archiveElement);
-
-        // archiveContainer.style.display = archiveContainer.hasChildNodes()
-        //     ?"grid"
-        //     :"none"
-
+        const folderName = project.folderName;
+        const coverPic = project.coverPicture || project.fileNames.find(file => file.includes("cover"));
         
+        const coverPicURL = `archive/${folderName}/${coverPic}`;
+        console.log(coverPicURL);
+        archiveElement.setAttribute("data-coverPicURL", coverPicURL)
         
+
+        archiveContainer.appendChild(archiveElement);   
     })
     document.dispatchEvent(new Event("archiveGenerated"));
 }
