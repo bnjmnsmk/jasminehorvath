@@ -72,6 +72,7 @@ function updateElements(selectedProject){
         tags : document.querySelector(".projectTags"),
         description : document.querySelector(".projectDescription"),
         toolsAndTechniques : document.querySelector('.tnt'),
+        tntT : document.querySelector('.tntT'),
         
     }
     
@@ -79,7 +80,15 @@ function updateElements(selectedProject){
     elements.year.textContent = selectedProject.yearString || selectedProject.year
     elements.subTitle.innerHTML = selectedProject.subTitle
     elements.description.innerHTML = selectedProject.description
-    elements.toolsAndTechniques.textContent = `${selectedProject.toolsAndTechniques.join(', ')}`
+
+    if(selectedProject.toolsAndTechniques?.length){
+        elements.toolsAndTechniques.textContent = `${selectedProject.toolsAndTechniques.join(', ')}`
+        console.log(selectedProject.toolsAndTechniques)
+    }
+    else{
+        elements.tntT.style.display = "none";
+        console.log("none")
+    }
 
     if (selectedProject.contributor.length === 0){
         if (selectedProject.contributorSpecial != null)
