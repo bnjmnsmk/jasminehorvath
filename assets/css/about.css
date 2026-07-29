@@ -175,6 +175,7 @@
         font-size: 5rem;
         font-weight: 100;
         align-self: end;
+        overflow: visible;
     }   
         
     .aboutSubtitle{
