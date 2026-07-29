@@ -178,6 +178,7 @@ function loadGallery(media){
             image.setAttribute("src", filename)
             thumbnails.appendChild(image);
             image.draggable = false;
+            image.loading = "lazy"
 
             if (filename === 0)
                 image.classList.add("active")

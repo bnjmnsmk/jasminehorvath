@@ -89,7 +89,7 @@ class ArchiveElement extends HTMLElement {
 
 
       @media screen and (max-width: 768px){
-        .archiveElement{
+        .archiveElement[title="${title}"]{
         width: 300px;
         height: 187px;
         
