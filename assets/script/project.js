@@ -64,6 +64,9 @@ async function loadProjectData(){
 }
 
 function updateElements(selectedProject){
+
+    document.title = `${selectedProject.title} - Jasmine Horváth`
+
     const elements ={
         title : document.querySelector(".projectTitle"),
         year : document.querySelector(".projectYear"),
@@ -76,6 +79,8 @@ function updateElements(selectedProject){
         
     }
     
+    
+
     elements.title.textContent = selectedProject.title
     elements.year.textContent = selectedProject.yearString || selectedProject.year
     elements.subTitle.innerHTML = selectedProject.subTitle
@@ -118,12 +123,12 @@ function updateElements(selectedProject){
     const navigateBack = document.querySelector(".navigateBack")
     if (params.get("from") === 'archive'){
         navigateBack.textContent = '<< Back to Archive'
-        navigateBack.setAttribute('href', 'archive.html')
+        // navigateBack.setAttribute('href', 'archive.html')
 
     }
     else{
         navigateBack.textContent = '<< Back to Portfolio'
-        navigateBack.setAttribute('href', 'index.html#portfolioItems')
+        // navigateBack.setAttribute('href', 'index.html#portfolioItems')
     }
 }
 
