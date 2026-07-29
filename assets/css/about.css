@@ -176,6 +176,7 @@
         font-weight: 100;
         align-self: end;
         overflow: visible;
+        padding: 25px 0 25px 0;
     }   
         
     .aboutSubtitle{
