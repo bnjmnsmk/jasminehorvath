@@ -76,6 +76,7 @@
     grid-column: 1 / span 3;
     align-self: center;
 
+    color: black;
     width: 200px;
     height: 40px;
     border-radius: 50px;
