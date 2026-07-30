@@ -45,7 +45,7 @@ class ArchiveElement extends HTMLElement {
 
     this.innerHTML = `
     <a href="project.html?title=${title}&from=archive">
-      <span class="innterText">${title}</span>
+      <span class="innerText">${title}</span>
       <div class="archiveElement" title="${title}"></div>
     </a>
 
@@ -53,7 +53,7 @@ class ArchiveElement extends HTMLElement {
     <style>
 
 
-      .innterText{
+      .innerText{
         position: absolute;
         top: 50%;
         left: 50%;
@@ -68,7 +68,7 @@ class ArchiveElement extends HTMLElement {
         justify-content: center;
         border-radius: 40px;
         width: 400px;
-        height: 250px;
+        height: 225px;
         background-image: url(${coverPicURL});
         background-size: cover ;
         transition: all 0.5s ease;
@@ -89,11 +89,30 @@ class ArchiveElement extends HTMLElement {
 
 
       @media screen and (max-width: 768px){
-        .archiveElement[title="${title}"]{
-        width: 300px;
-        height: 187px;
         
+      archive-element{
+        position: relative;
+        background: none;
+        border-radius: 40px;
+        text-align: center;
+      }
+
+      .archiveElement[title="${title}"]{
+        width: 300px;
+        height: 169px;
+        text-align: center;
+
+        }
+
+        .archiveElement{
+          dis
+        }
         .innerText{
+          position: static;
+          align-self: center;
+          transform: translate(0%,0%);
+          opacity: 1;
+          color: black;
           font-size: .9rem;
         }
 
