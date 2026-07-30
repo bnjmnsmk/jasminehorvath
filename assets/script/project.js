@@ -76,7 +76,7 @@ function updateElements(selectedProject){
         description : document.querySelector(".projectDescription"),
         toolsAndTechniques : document.querySelector('.tnt'),
         tntT : document.querySelector('.tntT'),
-        
+        pdfButton : document.querySelector(".pdfButton")
     }
     
     
@@ -103,6 +103,13 @@ function updateElements(selectedProject){
     } else{
         elements.contributors.textContent = `Contributors: ${selectedProject.contributor.join(', ')}`
     }
+
+    if(selectedProject.pdfName){
+        elements.pdfButton.display = 'flex'
+        elements.pdfButton.textContent = "Art Journal"
+        elements.pdfButton.setAttribute("onclick", `window.open('archive/${selectedProject.folderName}/${selectedProject.pdfName}', '_blank`)
+    }
+
 
     selectedProject.tags.forEach(tag => {
 

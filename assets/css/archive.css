@@ -242,7 +242,6 @@ hr{
 @media screen and (max-width: 768px){
   
 
-
   .sidebarWrap{
     display: none;
   }
@@ -250,6 +249,9 @@ hr{
     display: none;
   }
   .sidebarHover{
+    display: none;
+  }
+  .sidebarElement{
     display: none;
   }
 
