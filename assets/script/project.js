@@ -105,10 +105,16 @@ function updateElements(selectedProject){
     }
 
     if(selectedProject.pdfName){
-        elements.pdfButton.display = 'flex'
-        elements.pdfButton.textContent = "Art Journal"
-        elements.pdfButton.setAttribute("onclick", `window.open('archive/${selectedProject.folderName}/${selectedProject.pdfName}', '_blank`)
-    }
+        elements.pdfButton.style.display = 'flex'
+        elements.pdfButton.textContent = "Convergence - Art Journal"
+        elements.pdfButton.onclick = () => {
+            window.open(
+                `archive/${selectedProject.folderName}/${selectedProject.pdfName}`,
+                "_blank"
+            );
+        };
+    };
+
 
 
     selectedProject.tags.forEach(tag => {

@@ -83,6 +83,8 @@ h3,h4 {
   height: auto;
   overflow-x: scroll; 
   overflow-y: hidden;
+}
+.thumbnailsWrapper{
   position: relative;
 }
 .thumbnails::-webkit-scrollbar{
@@ -109,8 +111,7 @@ h3,h4 {
 .leftButton {
     position: absolute;
     left: 0;
-    bottom: 3%;
-    top: 50;
+    top: 50%;
     transform: translateY(-50%);
     height: 50px;
     z-index: 1;
@@ -121,11 +122,11 @@ h3,h4 {
 .rightButton {
     position: absolute;
     right: 0;
-    bottom: 3%;
-    transform: translateY(-50%);
-    height: 50px;
+    top: 50%;
+    transform: translateY(-50%) scaleY(2.5);
+    height: fit-content;
     z-index: 1;
-    font-size: 1.5rem;
+    font-size: 1rem;
     opacity: .8;
 }
 .tntT{
@@ -135,6 +136,26 @@ h3,h4 {
 .tnt{
   font-size: 1rem;
   font-weight: 500;
+}
+
+.pdfButtonWrapper{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+.pdfButton{
+  width: fit-content;
+  display: none;
+  background-color: #B0B0B0;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 10px 30px;
+  
+}
+.pdfButton:hover{
+  color: #DDDCDC;
 }
 
 
