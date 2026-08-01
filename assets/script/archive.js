@@ -218,8 +218,8 @@ function dynamicGeneration_archiveElements(data){
         console.log(coverPicURL);
         archiveElement.setAttribute("data-coverPicURL", coverPicURL)
         
-
-        archiveContainer.appendChild(archiveElement);   
+        if (!project.showreel)
+            archiveContainer.appendChild(archiveElement);   
     })
     document.dispatchEvent(new Event("archiveGenerated"));
 }
