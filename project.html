@@ -10,14 +10,33 @@
 
     <script type="module" src="/assets/script/project.js"></script>
     <script type="module" src="assets/script/Components/dockCard.js"></script>
+    <script type="module" src="assets/script/mobileNavBar.js"></script>
     <link rel="stylesheet" href="assets/css/project.css">
     <link rel="stylesheet" href="assets/css/contact.css">
     <link rel="stylesheet" href="assets/css/liquidGlass.css">
+    <link rel="stylesheet" href="assets/css/mobileNavBar.css">
+
 <body>
 
+    <dock-card class="mobileNavBar">
+        <div class="mobileNavBarWrapper">
+            <span>☰</span><span class="navText"></span>
+        </div>
+
+        <div class="mobileMenu">
+            <div class="dividerMobile"></div>
+            <a href="index.html">Main</a>
+            <a href="index.html#portfolioItems">Portfolio</a>
+            <a href="archive.html">Archive</a>
+            <a href="prismModel.html">PRISM model</a>
+            <a href="index.html#about">About</a>
+            <a onclick="document.querySelector(`.contact`).scrollIntoView()">Contact</a>
+        </div>
+    </dock-card> 
 
 
-    <div class="sidebarHover">
+    <div class="Page">
+        <div class="sidebarHover">
             <a href="index.html">Main</a>
             <a href="index.html#portfolioItems">Portfolio</a>
             <a href="archive.html">Archive</a>
@@ -25,62 +44,70 @@
             <a href="index.html#about">About</a>
             <!-- <a href="">Timeline</a> -->
             <a onclick="document.querySelector(`.contact`).scrollIntoView()">Contact</a>
-    </div>
-
-    <aside class="sidebarWrap"> 
-        <div class="sidebarSticky">
-            <h4 class="sidebarArchive sidebarElement">Archive</h4>
         </div>
-    </aside>
 
-    <h4 class="sidebarContact sidebarElement">Contact</h4>
-    
-    <div class="sidebar">    
-        <dock-card>
-            
-        </dock-card>
-    </div>
-
-    <div class="main">
-        <div class="leftColumnMain">
-            <a href="javascript:history.back()" class="navigateBack"></a>
-            <div class="gallery">
-                <div class="activeImage">
-                    <img src="" alt="">
-                    <video src="" controls controlsList="nodownload"></video>
-                </div>                
-                <div class="thumbnailsWrapper">
-                    <button disabled="true" class="leftButton"><</button>
-                    <button class="rightButton">></button>
-                    <div class="thumbnails"></div>
-                </div>
+        <aside class="sidebarWrap"> 
+            <div class="sidebarSticky">
+                <h4 class="sidebarArchive sidebarElement">Archive</h4>
             </div>
-            <span class="tntT">Tools & Techniques: <span class="tnt"></span></span>
-            <div class="pdfButtonWrapper"><button class="pdfButton"></button></div>
-        </div>
+        </aside>
 
+        <h4 class="sidebarContact sidebarElement">Contact</h4>
         
+        <div class="sidebar">    
+            <dock-card>
+                
+            </dock-card>
+        </div>
 
-        <div class="rightColumnMain">
-            <h1 class="projectTitle"></h1>
-            <h2 class="projectYear"></h2>
-            <h2 class="projectSubtitle"></h2>
-            <h2 class="projectContributors"></h2>
-            <div class="projectTags"></div>
-            <p class="projectDescription"></p>
+        <div class="main">
+
+        <span class="projectObserver"></span>
+            <div class="leftColumnMain">
+                <a href="javascript:history.back()" class="navigateBack"></a>
+                <div class="gallery">
+                    <div class="activeImage">
+                        <img src="" alt="">
+                        <video src="" controls controlsList="nodownload"></video>
+                    </div>                
+                    <div class="thumbnailsWrapper">
+                        <button disabled="true" class="leftButton"><</button>
+                        <button class="rightButton">></button>
+                        <div class="thumbnails"></div>
+                    </div>
+                </div>
+                <p class="projectDescriptionMobile mobile"></p>
+                <span class="tntT">Tools & Techniques: <span class="tnt"></span></span>
+                <div class="pdfButtonWrapper"><button class="pdfButton"></button></div>
+                
+            </div>
+
+            
+
+            <div class="rightColumnMain">
+                <a href="javascript:history.back()" class="navigateBackMobile mobile"></a>
+                <h1 class="projectTitle"></h1>
+                <h2 class="projectYear"></h2>
+                <h2 class="projectSubtitle"></h2>
+                <h2 class="projectContributors"></h2>
+                <div class="projectTags"></div>
+                <p class="projectDescription"></p>
+            </div>
+        </div>
+
+        <div class="contact">
+            <p class="email contactText">contact@jasminehorvath.com</p>
+            <div class="links">
+                <a href="https://www.instagram.com/jasmine.hrvth" target="_blank" rel="noopener noreferrer" class="contactText">Instagram</a>
+                <a href="https://soundcloud.com/user-573689066" target="_blank" rel="noopener noreferrer" class="contactText">SoundCloud</a>
+                <a href="https://itch.io/profile/jasminehrvth" target="_blank" rel="noopener noreferrer" class="contactText">itchio</a>
+            </div>
+            <p class="location contactText">Budapest, Hungary</p>
+            <p class="collabText contactText">Let's connect! Let's collab! Let's create together!</p>
         </div>
     </div>
 
-    <div class="contact">
-        <p class="email contactText">contact@jasminehorvath.com</p>
-        <div class="links">
-            <a href="https://www.instagram.com/jasmine.hrvth" target="_blank" rel="noopener noreferrer" class="contactText">Instagram</a>
-            <a href="https://soundcloud.com/user-573689066" target="_blank" rel="noopener noreferrer" class="contactText">SoundCloud</a>
-            <a href="https://itch.io/profile/jasminehrvth" target="_blank" rel="noopener noreferrer" class="contactText">itchio</a>
-        </div>
-        <p class="location contactText">Budapest, Hungary</p>
-        <p class="collabText contactText">Let's connect! Let's collab! Let's create together!</p>
-    </div>
+    
 </body>
 <svg style="display: none">
     <filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%" filterUnits="userSpaceOnUse">

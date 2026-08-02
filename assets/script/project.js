@@ -74,9 +74,14 @@ function updateElements(selectedProject){
         contributors : document.querySelector(".projectContributors"),
         tags : document.querySelector(".projectTags"),
         description : document.querySelector(".projectDescription"),
+        descriptionMobile : document.querySelector(".projectDescriptionMobile"),
         toolsAndTechniques : document.querySelector('.tnt'),
         tntT : document.querySelector('.tntT'),
-        pdfButton : document.querySelector(".pdfButton")
+        pdfButton : document.querySelector(".pdfButton"),
+        pdfButtonWrapper : document.querySelector(".pdfButtonWrapper"),
+
+        sidebarArchive : document.querySelector(".sidebarArchive"),
+        navText : document.querySelector(".navText")
     }
     
     
@@ -85,6 +90,8 @@ function updateElements(selectedProject){
     elements.year.textContent = selectedProject.yearString || selectedProject.year
     elements.subTitle.innerHTML = selectedProject.subTitle
     elements.description.innerHTML = selectedProject.description
+    elements.descriptionMobile.innerHTML = selectedProject.description
+
 
     if(selectedProject.toolsAndTechniques?.length){
         elements.toolsAndTechniques.textContent = `${selectedProject.toolsAndTechniques.join(', ')}`
@@ -105,8 +112,9 @@ function updateElements(selectedProject){
     }
 
     if(selectedProject.pdfName){
-        elements.pdfButton.style.display = 'flex'
-        elements.pdfButton.textContent = "Convergence - Art Journal"
+        elements.pdfButtonWrapper.style.display = 'flex';
+        elements.pdfButton.style.display = 'flex';
+        elements.pdfButton.textContent = "Convergence - Art Journal";
         elements.pdfButton.onclick = () => {
             window.open(
                 `archive/${selectedProject.folderName}/${selectedProject.pdfName}`,
@@ -133,15 +141,20 @@ function updateElements(selectedProject){
     loadGallery(media)
 
     const params = new URLSearchParams(window.location.search);
-    const navigateBack = document.querySelector(".navigateBack")
-    if (params.get("from") === 'archive'){
+    const navigateBack = document.querySelector(".navigateBack");
+    const navigateBackMobile = document.querySelector(".navigateBackMobile");
+    if (params.get("from") === 'Archive'){
         navigateBack.textContent = '<< Back to Archive'
-        // navigateBack.setAttribute('href', 'archive.html')
+        navigateBackMobile.textContent = '<< Back to Archive'
+        elements.sidebarArchive.textContent = 'Archive'
+        elements.navText.textContent = 'Archive'
 
     }
     else{
         navigateBack.textContent = '<< Back to Portfolio'
-        // navigateBack.setAttribute('href', 'index.html#portfolioItems')
+        navigateBackMobile.textContent = '<< Back to Portfolio'
+        elements.sidebarArchive.textContent = 'Portfolio'
+        elements.navText.textContent = 'Portfolio'
     }
 }
 

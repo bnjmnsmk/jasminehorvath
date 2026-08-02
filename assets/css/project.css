@@ -8,6 +8,10 @@
 }
 
 body{
+  margin: 0;
+}
+
+.Page{
     margin: 0;
     padding: 0;
     max-height: 600vh;
@@ -53,7 +57,7 @@ h3,h4 {
     cursor: pointer;
 }
 .gallery{
-  height: 65vh;
+  height: auto;
   /* border: 3px solid royalblue; */
   display: flex;
   flex-direction: column;
@@ -119,6 +123,7 @@ h3,h4 {
     opacity: .8;
     box-shadow: none;
     border: 1px black solid;
+    text-align: center;
 }
 
 .rightButton {
@@ -142,7 +147,7 @@ h3,h4 {
 }
 
 .pdfButtonWrapper{
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 30px;
@@ -155,7 +160,6 @@ h3,h4 {
   font-size: 1rem;
   cursor: pointer;
   padding: 10px 30px;
-  
 }
 .pdfButton:hover{
   color: #DDDCDC;
@@ -186,10 +190,9 @@ h3,h4 {
 }
 .projectTags{
   letter-spacing: 1px;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 30px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  row-gap: 30px;
   padding: 30px 0;
 }
 .projectTags h2{
@@ -286,3 +289,124 @@ h3,h4 {
 }
 /* Fixed sidebar properties */
 
+.mobile{
+  display: none;
+}
+
+@media screen and (max-width: 768px){
+   .sidebarWrap{
+    display: none;
+  }
+  .sidebar{
+    display: none;
+  }
+  .sidebarHover{
+    display: none;
+  }
+  .sidebarElement{
+    display: none;
+  }
+
+  .navigateBack{
+    display: none;
+  }
+
+  .projectObserver{
+    position: absolute;
+    background: red;
+    opacity: 0;
+    height: 200px;
+    width: 100%;
+    bottom: 50dvh;
+  }
+
+  .main{
+    display: grid;
+    grid-template-columns: 100%;
+    position: relative;
+  }
+
+  .leftColumnMain{
+    grid-row: 2;
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .gallery{
+    grid-row: 1;
+    grid-column: 1;
+    width: calc(100dvw - 20px);
+  }
+
+  .pdfButtonWrapper{
+    grid-row: 2;
+    padding: 15px 0px;
+  }
+  .projectDescriptionMobile{
+    display: block;
+    grid-row: 3;
+    font-size: .9rem;
+    letter-spacing: 1px;
+  }
+  .tnt{
+    font-size: .8rem;
+    color: #595959;
+  }
+  .tntT{
+    grid-row: 4;
+    font-size: .8rem;
+    color: #595959;
+  }
+  .rightColumnMain{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    grid-row: 1;
+    grid-column: 1;
+    padding: 70px 10px 10px 10px;
+    gap: 15px;
+
+  }
+  .navigateBackMobile{
+    display: block;
+    font-size: .8rem;
+  }
+  .projectTitle{
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .projectYear{
+    font-size: 1rem;
+    margin: 0;
+  }
+  .projectSubtitle{
+    font-size: .9rem;
+    margin: 0;
+    letter-spacing: 1px;
+    padding-top: 15px;
+  }
+  .projectContributors{
+    font-size: .9rem;
+    margin: 0;
+  }
+  .projectTags{
+    row-gap: 10px;
+    column-gap: 10px;
+    padding: 10px 0px;
+  
+  }
+
+
+  
+
+
+
+  .projectDescription{
+    display: none;
+  }
+  
+
+
+
+}

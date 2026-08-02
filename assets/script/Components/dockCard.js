@@ -44,9 +44,9 @@ class ArchiveElement extends HTMLElement {
     const coverPicURL = this.getAttribute("data-coverPicURL")
 
     this.innerHTML = `
-    <a href="project.html?title=${title}&from=archive">
+    <a href="project.html?title=${encodeURIComponent(title)}&from=Archive">
       <span class="innerText">${title}</span>
-      <div class="archiveElement" title="${title}"></div>
+      <div class="archiveElement" title='${title}'></div>
     </a>
 
     
@@ -62,7 +62,7 @@ class ArchiveElement extends HTMLElement {
         color: black;
         font-size: 1.3rem;
       }
-      .archiveElement[title="${title}"]{
+      .archiveElement[title='${title}']{
         display: flex;
         align-items: center;
         justify-content: center;
@@ -97,7 +97,7 @@ class ArchiveElement extends HTMLElement {
         text-align: center;
       }
 
-      .archiveElement[title="${title}"]{
+      .archiveElement[title='${title}']{
         width: 300px;
         height: 169px;
         text-align: center;
@@ -142,6 +142,12 @@ class DisplayTag extends HTMLElement {
     </div>
 
     <style>
+      display-tag{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      }
+
       .tagContainer{
         display: flex;
         align-items: center;
@@ -150,7 +156,6 @@ class DisplayTag extends HTMLElement {
         width: 160px;
         border: 2px solid black;
         border-radius: 30px;
-        font-size: .7rem;
         text-wrap: nowrap;
       }
       
@@ -158,6 +163,16 @@ class DisplayTag extends HTMLElement {
         margin : 0px;
       }
       
+      @media screen and (max-width: 768px){
+        .tagContainer{
+          height: 13px;
+          width: -webkit-fill-available;
+          letter-spacing: 0px;
+        }
+        .tagContainer h2{
+          font-size: .5rem;
+        }
+      }    
     </style>
     `
   }

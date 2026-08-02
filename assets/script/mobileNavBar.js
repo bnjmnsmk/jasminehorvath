@@ -41,6 +41,10 @@ const sections = [
     {
         element: document?.querySelector(".left"),
         text: "About"
+    },
+    {
+        element: document?.querySelector(".projectObserver"),
+        text: `${new URLSearchParams(window.location.search).get("from")}`
     }
 
 ];

@@ -185,10 +185,10 @@ sidebarHoverAsElement.addEventListener("mouseleave", () => {
 
 const tagNames = ["VFX","3D","Concept design","Game design",
                  "Sound design","Projection mapping","Light art",
-                 "VJ","Installation","Performance","Photography",
+                 "VJ","Installation","Experimental art","Photography",
                  "Videography","Post production","Web design","Creative writing","Editorial design",
                  "Motion design","Digital art","Animation","Character design","Environment design",
-                 "Textile design","Jewellery","AI","Mixed media","Fashion"];
+                 "Textile design","Jewellery","AI","Mixed media","Fashion","Performance"];
 
 const tagContainer = document.querySelector(".tags");
 dynamicGeneration_dockCardTags(tagNames, tagContainer);
