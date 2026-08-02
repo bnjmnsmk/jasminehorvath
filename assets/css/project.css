@@ -117,25 +117,45 @@ h3,h4 {
     position: absolute;
     left: 0;
     top: 50%;
-    transform: translateY(-50%) scaleY(2.5);
+    transform: translateY(-50%);
+    height: fit-content;
     z-index: 1;
     font-size: 1rem;
     opacity: .8;
-    box-shadow: none;
     border: 1px black solid;
-    text-align: center;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 5px;
+    height: 50%;
+    width: fit-content;
+}
+.leftButton span{
+  font-size: 1.2rem;
+  transform: scaleY(2.5);
 }
 
 .rightButton {
     position: absolute;
     right: 0;
     top: 50%;
-    transform: translateY(-50%) scaleY(2.5);
+    transform: translateY(-50%);
     height: fit-content;
     z-index: 1;
     font-size: 1rem;
     opacity: .8;
     border: 1px black solid;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 5px;
+    height: 50%;
+}
+.rightButton span{
+  font-size: 1.2rem;
+  transform: scaleY(2.5);
 }
 .tntT{
   font-size: 1rem;
@@ -338,7 +358,14 @@ h3,h4 {
     grid-column: 1;
     width: calc(100dvw - 20px);
   }
-
+  .leftButton span{
+  font-size: 1.2rem;
+  transform: translateY(5px) scaleY(2.5);
+  } 
+  .rightButton span{
+  font-size: 1.2rem;
+  transform: translateY(5px) scaleY(2.5);
+  }
   .pdfButtonWrapper{
     grid-row: 2;
     padding: 15px 0px;
