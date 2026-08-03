@@ -112,7 +112,55 @@ h3,h4 {
   object-position: center 75%;
   z-index: -1;
 }
+.showreelPopup{
+  height: 0;
+  width: 0;
+}
 
+.showreelPopup.active{
+  position: fixed;
+  transform: scale(1);
+
+  top: 0%;  
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: black;
+  z-index: 4;
+  align-items: center;
+  justify-content: center;
+}
+.showreelPopup span{
+  align-self: center;
+  font-size: 2rem;
+  font-weight: 100;
+  color: white;
+  width: 80vw;
+  text-align: end; 
+  transform: translate(20px, -20px);
+  cursor: pointer;
+  display: none;
+}
+.showreelPopup.active span{
+  display: block;
+  font-family: "Century Gothic";
+
+}
+.showreelPopup video{
+  transform: scale(.5);
+  opacity: 0;
+}
+.showreelPopup.active video{
+  width: 80vw;
+  transform: scale(1);
+  transition: all .5s ease;
+  opacity: 1;
+  z-index: 10;
+}
+.showreelButton{
+  cursor: pointer;
+}
 
 
 .sidebar .text{
@@ -177,7 +225,7 @@ h3,h4 {
 
 
 .portfolioItems{
-  height: calc(100vh - 200px); /* To make it more centered */
+  height: calc(100dvh - 200px); /* To make it more centered */
   display: flex;
   flex-wrap: wrap;
   align-content: center;
@@ -186,6 +234,8 @@ h3,h4 {
   background-image: url(/backgroundMedia/portfolio_bcg1.png);
   background-size: cover;
   margin: 0;
+
+  position: relative;
 }
 
 .portfolioItem{
@@ -199,17 +249,6 @@ h3,h4 {
     0 6px 6px #00000033,
     0 0 20px #0000001a;
 }
-
-/* portfolioItem */
-/* .portfolioItem:hover{
-  width: 400px;
-} */
-
-/* effect */
-/* .portfolioItem:hover .effect{
-  backdrop-filter: blur(10px);
-  transition: backdrop-filter 0s ease;
-} */
 .portfolioItem>div {
   border-radius: 2rem;
 }
@@ -344,14 +383,14 @@ h3,h4 {
   .mobileNavBar{
     opacity: 0;
   }
+  .showreelPopup {
+    position: fixed;
+    top: 0;
+    width: 100dvw;
+  }
 
   .landingPage video {
-        object-position: center center;
-        /* or experiment with:
-           center 60%
-           center 50%
-           center top
-        */
+    object-position: center center;
   }
   .landingPage{
   position: relative;
@@ -360,10 +399,10 @@ h3,h4 {
   display: flex;
   flex-direction: column;
   justify-content: space-between
-}
-.name{
-  margin-top: 250px;
-}
+  }
+  .name{
+    margin-top: 250px;
+  }
 .name h1{
   font-family: "Fancy init";
   margin: 0;

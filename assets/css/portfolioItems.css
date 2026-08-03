@@ -8,6 +8,7 @@
     background-image: url(/backgroundMedia/portfolio_bcg1.png);
     background-size: cover;
     margin: 0;
+    position: relative;
 }
   .portfolioItem{
   transition: width .7s ease, height .7s ease;

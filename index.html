@@ -40,6 +40,12 @@
         <img class="designPrinciplesBig" src="extras/design_principles_big_faded.png" alt="">
         <span class="XButton">✖</span>
     </div>
+    <div class="showreelPopup">
+        <span class="showreelX" onclick="document.querySelector('.showreelPopup').classList.remove('active')">✖</span> 
+        <video controls>
+            <source src="archive/showreel/SHOWREEL_2026.mp4" type="video/mp4">
+        </video>
+    </div>
     
 
     <div class="Page">
@@ -103,6 +109,7 @@
         </div>
 
         <div class="portfolioItems" id="portfolioItems">
+            
             <dock-card class="portfolioItem">
                 <div class="portfolioItemHover">
                     <h4>
@@ -218,9 +225,9 @@
                     <h4>
                         SHOWREEL
                     </h4>
-                    <a href="">
+                    <div class="showreelButton" href="" onclick="document.querySelector('.showreelPopup').classList.add('active')" >
                         <img class="hoverPic" src="/archive/showreel/showreel_cover2.png" alt="">
-                    </a>                  
+                    </div>                  
                 </div>
                 <div class="portfolioItemInitial SHOWREEL">
                     <h4 class="portfolioItemTitle SHOWREEL">SHOWREEL</h4>
