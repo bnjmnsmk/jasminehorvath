@@ -227,6 +227,22 @@ function loadGallery(media){
     })
 }
 
+const activeImage = document.querySelector(".activeImage")
+const activeImg = activeImage.querySelector("img")
+const activeImagePopup = document.querySelector(".activeImagePopup")
+const activeImagePopupImg = activeImagePopup.querySelector("img")
+const xButton = activeImagePopup.querySelector('span')
+
+
+activeImg.addEventListener('click', () => {
+    activeImagePopup.classList.add('poped')
+    activeImagePopupImg.setAttribute('src', activeImg.getAttribute('src'));
+    console.log(activeImagePopupImg.getAttribute('src'));
+})
+xButton.addEventListener('click', () => {
+    activeImagePopup.classList.remove('poped')
+})
+
 const STATICMEDIA = [
     "archive/csont_es_bor/csont_es_bor_1.mp4",
     "archive/reflectorium/reflectorium_1.mp4",
