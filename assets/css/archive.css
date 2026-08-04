@@ -26,6 +26,8 @@ body{
     align-items: center;
     height: 100vh;
     position: relative;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
 }
 
 .loadingAnimation h1 {
@@ -37,9 +39,19 @@ body{
     
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 .loadingAnimation span::after {
     content: "";
     animation: loadingDots 1.5s infinite steps(4);
+    animation-delay: .5s; /* Wait 1 seconds before starting */
 }
 
 @keyframes loadingDots {
