@@ -278,6 +278,11 @@ h3,h4 {
 .portfolioItemInitial.SHOWREEL{
   justify-content: center;
   color: #D1F09F;
+  text-shadow:
+  -1px 0 8px rgba(87, 87, 87, 0.4),
+   1px 0 8px rgba(87, 87, 87, 0.4),
+   0 -1px 8px rgba(87, 87, 87, 0.4),
+   0  1px 8px rgba(87, 87, 87, 0.4);
 }
 .portfolioItemHover.SHOWREEL{
   display: flex;
@@ -346,10 +351,15 @@ h3,h4 {
   padding-bottom: 30px;
   margin: 0;
   font-size: 1rem;
-  color: #7A8066;
+  color: #D1F09F;
   font-size: .6rem;
   opacity: 1;
   transition: all .7s;
+  text-shadow:
+  -1px 0 8px rgba(87, 87, 87, 0.4),
+   1px 0 8px rgba(87, 87, 87, 0.4),
+   0 -1px 8px rgba(87, 87, 87, 0.4),
+   0  1px 8px rgba(87, 87, 87, 0.4);
 }
 .portfolioItems p {
   font-size: 1rem;
@@ -478,5 +488,9 @@ h3,h4 {
 .mobileVideo {
     display: block;
 }
+
+
+
+
 }
 

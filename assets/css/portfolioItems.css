@@ -71,7 +71,8 @@
 }
 .portfolioItemInitial.SHOWREEL{
   justify-content: center;
-  color: #D1F09F;
+  color: #000;
+  text-shadow:none;
 }
 .portfolioItemHover.SHOWREEL{
   display: flex;
@@ -145,10 +146,11 @@
 .portfolioItemTag{
   padding-bottom: 0px;
   margin: 0;
-  color: #D1F09F;
+  color: #000;
   font-size: .5rem;
   opacity: 1;
   transition: all .7s;
+  text-shadow: none;
 }
 .portfolioItems p {
   font-size: .65rem;
