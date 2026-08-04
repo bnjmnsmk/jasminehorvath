@@ -40,6 +40,14 @@ sidebarHoverAsElement.addEventListener("mouseleave", () => {
 
 document.addEventListener("dataLoaded", ()=>{
     console.log("docs Loaded")
+    const Page = document.querySelector('.Page')
+    const mobileNavbar = document.querySelector('.mobileNavBar')
+    const loadAnimation = document.querySelector('.loadingAnimation')
+    Page.style.display = 'grid';
+    if (window.innerWidth <= 768) {
+        mobileNavbar.style.display = 'flex';
+    }
+    loadAnimation.style.display = 'none';
 });
 
 async function loadProjectData(){
@@ -285,10 +293,6 @@ rightButton.addEventListener("click", () => {
 });
 
 thumbnails.addEventListener("scroll", updateButtons);
-
-// updateButtons();
-
-// loadGallery(STATICMEDIA);
 loadProjectData();
 
 

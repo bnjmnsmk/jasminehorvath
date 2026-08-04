@@ -237,6 +237,7 @@ document.addEventListener("dataLoaded", ()=>{
 })
 getArchiveData();
 
+
 const mobileClearButton = document.querySelector(".clearButton.mobile")
 assignEvents_clearButton_Click(mobileClearButton, clearButton_Click, tags)
 
@@ -266,3 +267,14 @@ xBtn.addEventListener("click", () => {
     xBtn.classList.remove("active");
 })
 
+document.addEventListener("dataLoaded", ()=>{
+    console.log("docs Loaded")
+    const Page = document.querySelector('.Page')
+    const mobileNavbar = document.querySelector('.mobileNavBar')
+    const loadAnimation = document.querySelector('.loadingAnimation')
+    Page.style.display = 'grid';
+    if (window.innerWidth <= 768) {
+        mobileNavbar.style.display = 'flex';
+    }
+    loadAnimation.style.display = 'none';
+});
