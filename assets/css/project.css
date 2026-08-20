@@ -299,7 +299,9 @@ h3,h4 {
 .projectTags{
   letter-spacing: 1px;
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4,160px);
+  justify-content: space-between;
+  gap: auto;
   row-gap: 30px;
   padding: 30px 0;
 }
