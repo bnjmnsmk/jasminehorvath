@@ -42,6 +42,7 @@ const observerVis = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       sideBarAsElement.style.opacity = "1"
+      sideBarAsElement.classList.add("bounce")
       sidebarHoverAsElement.style.display = "flex"
     }
   });
@@ -61,6 +62,9 @@ observerUnvis.observe(elementUnvis);
 
 
 sidebarHoverAsElement.addEventListener("mouseenter", () => {
+  if (sideBarAsElement.classList.contains("bounce")){
+    sideBarAsElement.classList.remove("bounce");
+  }
   sideBarAsElement.style.width = "300%"
   sidebarHoverAsElement.style.transform = "translateX(0)"
   sidebarHoverAsElement.style.opacity = "1"
