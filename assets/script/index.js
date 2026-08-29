@@ -44,6 +44,13 @@ const observerVis = new IntersectionObserver((entries) => {
       sideBarAsElement.style.opacity = "1"
       sideBarAsElement.classList.add("bounce")
       sidebarHoverAsElement.style.display = "flex"
+
+      sideBarAsElement.addEventListener("animationend", () => {
+        setTimeout(() => {
+          sideBarAsElement.style.width = "50px";
+          sideBarAsElement.classList.remove("bounce");
+        }, 2000);
+      }, { once: true });
     }
   });
 }, options);
