@@ -224,7 +224,7 @@ function dynamicGeneration_archiveElements(data){
     document.dispatchEvent(new Event("archiveGenerated"));
 }
 async function getArchiveData() {
-    const res = await fetch("https://jasminehorvath-backendapi.onrender.com/archive");
+    const res = await fetch("https://jasminehorvath-backend.bnjmnsmk.workers.dev/archive");
     const data = await res.json();
     data.sort((a, b) => a.importance - b.importance);
     dynamicGeneration_archiveElements(data);

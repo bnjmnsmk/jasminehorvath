@@ -184,7 +184,7 @@ async function loadProjectData(){
     const title = params.get("title");
     console.log(title)
 
-    fetch("https://jasminehorvath-backendapi.onrender.com/archive")
+    fetch("https://jasminehorvath-backend.bnjmnsmk.workers.dev/archive")
         .then(res => res.json())
         .then(projects =>{
             document.dispatchEvent(new Event("dataLoaded"));
